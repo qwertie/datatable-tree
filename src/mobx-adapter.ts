@@ -1,4 +1,4 @@
-// Optional entry point (`be-datatable/mobx`): a ReactivityAdapter backed by MobX.
+// Optional entry point (`datatable-b/mobx`): a ReactivityAdapter backed by MobX.
 // Requires the optional peer dependencies `mobx` and `mobx-react` to be installed.
 import { computed, observable, runInAction } from 'mobx';
 import { observer } from 'mobx-react';
@@ -7,8 +7,8 @@ import { ReactivityAdapter } from './reactivity';
 
 /** A `ReactivityAdapter` backed by MobX. Install it once at app startup, before rendering:
  *
- *      import { setReactivityAdapter } from 'be-datatable';
- *      import { mobxReactivityAdapter } from 'be-datatable/mobx';
+ *      import { setReactivityAdapter } from 'datatable-b';
+ *      import { mobxReactivityAdapter } from 'datatable-b/mobx';
  *
  *      setReactivityAdapter(mobxReactivityAdapter);
  *

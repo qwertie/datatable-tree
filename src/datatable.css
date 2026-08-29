@@ -1,4 +1,4 @@
-/* be-datatable structural stylesheet.
+/* datatable-b structural stylesheet.
  *
  * All class names are stable and prefixed with `dtbl-`. Colors and spacing read CSS custom
  * properties (--dtbl-*) whose fallback values equal the built-in light theme; see theme.ts

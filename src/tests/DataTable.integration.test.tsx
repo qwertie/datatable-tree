@@ -2,13 +2,15 @@
 // no MobX). Sorting, tree expansion, selection and theming must all work without MobX.
 import '@testing-library/jest-dom/vitest';
 
-import { act, fireEvent, render } from '@testing-library/react';
-import { describe, expect, test } from 'vitest';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { afterEach, describe, expect, test } from 'vitest';
 
 import { TableConfig } from '../config';
 import { DataTable, DataTableColumn, SortDirection } from '../DataTable';
 import { WatchableArray, WatchableSet } from '../reactivity';
 import { darkTheme } from '../theme';
+
+afterEach(cleanup); // Unmounts React trees that were mounted with render.
 
 type Fruit = { name: string, size: number };
 const fruits: Fruit[] = [

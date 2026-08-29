@@ -1,11 +1,11 @@
-# be-datatable
+# datatable-b
 
 React `DataTable` / `TreeList` / `ListBox` widget stack: sortable, user-resizable, virtualizable
 tables and tree grids, with
 
 - **No hard UI-framework or state-library dependencies** — icons/buttons are injectable via one
   app-level `<TableConfig>` provider, and reactivity is pluggable: use plain React, or install
-  the MobX adapter (`be-datatable/mobx`) to make every component an `observer`.
+  the MobX adapter (`datatable-b/mobx`) to make every component an `observer`.
 - **CSS-variable theming** — all structural styling ships in `datatable.css` under stable
   `.dtbl-*` class names; every color/spacing decision reads a `--dtbl-*` variable, so several
   distinctively-styled table "base styles" can coexist in one app. `lightTheme` and `darkTheme`
@@ -25,11 +25,11 @@ is in [`docs/`](docs/) (see `docs/manual.md`).
 ## Quick start
 
 ```bash
-npm install be-datatable
+npm install datatable-b
 ```
 
 ```tsx
-import { DataTable } from 'be-datatable';   // also imports datatable.css (bundler required)
+import { DataTable } from 'datatable-b';   // also imports datatable.css (bundler required)
 
 <DataTable
     list={files}
@@ -42,8 +42,8 @@ import { DataTable } from 'be-datatable';   // also imports datatable.css (bundl
 Optional app-level configuration (icons, theme, MobX):
 
 ```tsx
-import { applyTheme, setReactivityAdapter, TableConfig, darkTheme } from 'be-datatable';
-import { mobxReactivityAdapter } from 'be-datatable/mobx'; // requires mobx & mobx-react
+import { applyTheme, setReactivityAdapter, TableConfig, darkTheme } from 'datatable-b';
+import { mobxReactivityAdapter } from 'datatable-b/mobx'; // requires mobx & mobx-react
 
 setReactivityAdapter(mobxReactivityAdapter); // once, before rendering (skip if not using MobX)
 applyTheme(darkTheme); // alternative to <TableConfig theme>; also themes portals and *Core
@@ -55,13 +55,13 @@ root.render(
     </TableConfig>);
 ```
 
-Every module is also published as its own subpath, so you can import one widget instead of the
-whole barrel. Note that only the barrel imports `datatable.css`; a subpath import must bring
-its own:
+Every module is also published as its own subpath, so you can import one widget instead of 
+everything. Note that importing `from 'datatable-b'` will import `datatable.css` implicitly;
+if you're using subpath imports you'll have to get it separately:
 
 ```tsx
-import 'be-datatable/datatable.css';
-import { TreeList } from 'be-datatable/TreeList';
+import 'datatable-b/datatable.css';
+import { TreeList } from 'datatable-b/TreeList';
 ```
 
 ## Developing
@@ -77,7 +77,7 @@ npm run build:demo # rebuilds the live demo in docs/ from examples/
 ## Using this repo inside a bigger repo (git-subrepo)
 
 This library is developed both standalone and embedded in a host application's monorepo
-(originally [Barreleye](https://barreleyesoftware.com), where it lives at `UI/be-datatable/`).
+(originally [Barreleye](https://barreleyesoftware.com), where it lives at `UI/datatable-b/`).
 The embedding uses [git-subrepo](https://github.com/ingydotnet/git-subrepo), which stores a
 plain copy of this repo in a subdirectory of the host repo — teammates need no special tools
 or workflow; only the person syncing changes needs git-subrepo installed.

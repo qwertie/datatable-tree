@@ -1,5 +1,5 @@
 {
-  "name": "be-datatable",
+  "name": "datatable-b",
   "version": "0.1.0",
   "description": "React DataTable/TreeList/ListBox widget stack: sortable, resizable, virtualizable tables and tree grids with pluggable reactivity (plain React or MobX) and CSS-variable theming",
   "license": "MIT",

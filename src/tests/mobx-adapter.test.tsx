@@ -2,13 +2,15 @@
 // including fine-grained re-rendering of rows when observable row data mutates.
 import '@testing-library/jest-dom/vitest';
 
-import { act, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { observable, runInAction } from 'mobx';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
 import { DataTable, DataTableColumn, SortDirection } from '../DataTable';
 import { mobxReactivityAdapter } from '../mobx-adapter';
 import { plainReactivityAdapter, setReactivityAdapter } from '../reactivity';
+
+afterEach(cleanup); // Unmounts React trees that were mounted with render.
 
 type Fruit = { name: string, size: number };
 const fruitColumns: DataTableColumn<Fruit>[] = [
