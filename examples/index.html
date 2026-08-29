@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>be-datatable — React tables, tree grids and lists</title>
+<style>
+    :root {
+        --fg: #1c2733; --bg: #ffffff; --muted: #5a6b7d; --accent: #0b6e5e;
+        --card: #f4f7f9; --border: #dde5ec;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root { --fg: #e3e9ef; --bg: #16191c; --muted: #9db0c0; --accent: #35c3a9;
+                --card: #1f2429; --border: #333c44; }
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0; color: var(--fg); background: var(--bg);
+        font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    header { text-align: center; padding: 56px 16px 28px; }
+    header h1 { font-size: 2.6rem; margin: 0 0 8px; letter-spacing: -0.5px; }
+    header h1 code { color: var(--accent); background: none; font-size: inherit; }
+    .tagline { font-size: 1.2rem; color: var(--muted); max-width: 44rem; margin: 0 auto; }
+    nav { margin-top: 18px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    nav a, .theme-button {
+        display: inline-block; padding: 8px 18px; border-radius: 8px; text-decoration: none;
+        border: 1px solid var(--border); color: var(--fg); background: var(--card);
+        font-size: 0.95rem; cursor: pointer;
+    }
+    nav a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .theme-button.active { outline: 2px solid var(--accent); }
+    main { max-width: 62rem; margin: 0 auto; padding: 0 16px 64px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 14px; padding: 0; margin: 28px 0; list-style: none; }
+    .features li { background: var(--card); border: 1px solid var(--border);
+                   border-radius: 10px; padding: 14px 16px; }
+    .features b { color: var(--accent); }
+    h2 { margin-top: 44px; }
+    h3 { margin-top: 28px; }
+    .hint { color: var(--muted); font-size: 0.92rem; }
+    #demo-root table { font-size: 0.95rem; }
+    pre { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+          padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; }
+    footer { text-align: center; color: var(--muted); padding: 24px; font-size: 0.9rem;
+             border-top: 1px solid var(--border); }
+    a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+    <h1><code>be-datatable</code></h1>
+    <p class="tagline">Sortable, resizable, virtualizable tables, tree grids and lists for React —
+        with pluggable reactivity (plain React or MobX) and CSS-variable theming.</p>
+    <nav>
+        <a class="primary" href="manual.html">Read the manual</a>
+        <a href="https://github.com/qwertie" title="Source repository coming soon">Source (coming soon)</a>
+    </nav>
+</header>
+<main>
+    <ul class="features">
+        <li><b>Layered:</b> ListBox → TreeList → DataTable; every layer exported and usable alone.</li>
+        <li><b>Trees made easy:</b> just <code>getChildren</code> or <code>getParents</code> plus one
+            <code>isTreeCol</code> column; mixed row types via <code>getRowConfig</code>.</li>
+        <li><b>No lock-in:</b> no UI-kit dependency; icons &amp; buttons injectable once via
+            <code>&lt;TableConfig&gt;</code>; reactivity via adapter (MobX optional).</li>
+        <li><b>Themeable:</b> stable <code>.dtbl-*</code> classes + <code>--dtbl-*</code> variables;
+            multiple distinct table styles can coexist on one page.</li>
+    </ul>
+
+    <h2>Live demo</h2>
+    <div id="demo-root"><p class="hint">Loading demo…</p></div>
+    <script type="module" src="./demo.tsx"></script>
+
+    <h2>Sixty-second tour</h2>
+    <pre><code>import { DataTable } from 'be-datatable';
+
+&lt;DataTable
+    list={files}
+    selMode="multi"
+    columns={[
+        { name: 'name', heading: 'Name', width: 300, isTreeCol: true },
+        { name: 'size', heading: 'Size', width: 100 },
+    ]}
+    getParents={f =&gt; getParentPathsOf(f.folderPath, '/', true)}
+/&gt;</code></pre>
+    <p>See the <a href="manual.html">manual</a> for the common usage patterns
+        (plain tables, tree grids, multiple row types, theming, MobX integration), and the
+        extensive documentation comments in the source code for full reference detail.</p>
+</main>
+<footer>MIT licensed · © 2026 David Piepgrass and Barreleye Software Inc.</footer>
+</body>
+</html>

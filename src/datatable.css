@@ -1,0 +1,128 @@
+/* be-datatable structural stylesheet.
+ *
+ * All class names are stable and prefixed with `dtbl-`. Colors and spacing read CSS custom
+ * properties (--dtbl-*) whose fallback values equal the built-in light theme; see theme.ts
+ * for the TableTheme type that sets these variables on a container element. */
+
+/* Scrollable wrapper rendered by <DataTable> */
+.dtbl-outer {
+    overflow: auto;
+}
+/* Scrollable wrapper rendered by <ListBox> and <TreeList> */
+.dtbl-list-outer {
+    overflow-y: auto;
+}
+
+.dtbl-table {
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 0;
+}
+
+/* Table rows, including the header row. dtbl-row-padded is the default; dtbl-row is used
+ * when the `noPadding` item prop is set. */
+.dtbl-row, .dtbl-row-padded {
+    text-align: left;
+    background-color: var(--dtbl-row-bg, #ffffff);
+}
+.dtbl-row td, .dtbl-row th,
+.dtbl-row-padded td, .dtbl-row-padded th {
+    display: table-cell;
+    vertical-align: middle;
+    border-bottom: var(--dtbl-row-border, 1px solid #dcdcdc);
+}
+.dtbl-row-padded td, .dtbl-row-padded th {
+    padding: var(--dtbl-cell-padding, 6px 6px);
+}
+.dtbl-row th, .dtbl-row-padded th {
+    position: sticky;
+    top: 0;
+    /* A background is required so that sticky headings appear on top of data rows.
+     * Without a background, data rows may be "mixed" with headings (drawn at the
+     * same location, which is ugly and perhaps unreadable.) */
+    background-color: var(--dtbl-header-bg, inherit);
+    /* While sticky headings are normally drawn on top of data cells, data with opacity
+     * less than 1 is drawn on top of headings by default. A z-index greater than 0
+     * fixes that. */
+    z-index: 1;
+    /* The default is bold for header cells, which doesn't quite fit our aesthetic */
+    font-weight: normal;
+}
+
+/* Selection state of rows/items. The class name is doubled to outrank the row background
+ * above (and single-class rules in app stylesheets) regardless of rule order. */
+.dtbl-selected.dtbl-selected {
+    background-color: var(--dtbl-selected-bg, #cee2f5);
+}
+.dtbl-selected:hover {
+    background-color: var(--dtbl-hover-selected-bg, #bdd7f0);
+}
+.dtbl-unselected:hover {
+    background-color: var(--dtbl-hover-unselected-bg, rgba(0, 0, 0, 0.06));
+}
+/* Rows whose (grand)parent row is selected (see `highlightChildrenOfSelectedParents`) */
+.dtbl-parent-selected.dtbl-parent-selected {
+    background-color: var(--dtbl-parent-selected-bg, rgba(0, 0, 0, 0.06));
+}
+
+/* Padding of list/tree items outside tables (unless the `noPadding` item prop is set) */
+.dtbl-item-padding {
+    padding: var(--dtbl-item-padding, 6px 10px);
+}
+
+/* Overlay that grays out a read-only row */
+.dtbl-readonly-overlay {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    opacity: 0.15;
+    background: #888;
+    filter: grayscale(80%);
+}
+
+/* Sort direction indicator in a column header */
+.dtbl-sort-icon {
+    transform: translateY(-50%);
+    position: absolute;
+    top: 50%;
+    right: 0;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Invisible drag handle at the right edge of a resizable column header */
+.dtbl-resize-handle {
+    position: absolute;
+    bottom: 0;
+    width: 8px;
+    top: 0;
+    cursor: var(--dtbl-resize-cursor, col-resize);
+}
+
+/* Default tree-expander button (see TableConfig.renderIconButton to replace it) */
+.dtbl-expander {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    height: 2em;
+    border-radius: 1em;
+}
+.dtbl-expander:hover {
+    background-color: var(--dtbl-hover-unselected-bg, rgba(0, 0, 0, 0.06));
+}
+
+/* Default glyph icons (see TableConfig.icons to replace them) */
+.dtbl-glyph {
+    font-size: 0.72em;
+    line-height: 1;
+    user-select: none;
+}

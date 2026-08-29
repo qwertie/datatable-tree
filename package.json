@@ -1,0 +1,82 @@
+{
+  "name": "be-datatable",
+  "version": "0.1.0",
+  "description": "React DataTable/TreeList/ListBox widget stack: sortable, resizable, virtualizable tables and tree grids with pluggable reactivity (plain React or MobX) and CSS-variable theming",
+  "license": "MIT",
+  "author": "David Piepgrass",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mobx": {
+      "types": "./dist/mobx-adapter.d.ts",
+      "default": "./dist/mobx-adapter.js"
+    },
+    "./datatable.css": "./dist/datatable.css",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/datatable.css dist/",
+    "test": "vitest --reporter=dot --watch=false",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "build:demo": "vite build",
+    "serve": "vite preview"
+  },
+  "keywords": [
+    "react",
+    "datatable",
+    "data-grid",
+    "treegrid",
+    "tree",
+    "table",
+    "listbox",
+    "virtualization",
+    "mobx"
+  ],
+  "dependencies": {
+    "holders": "^5.0.0"
+  },
+  "peerDependencies": {
+    "mobx": ">=6",
+    "mobx-react": ">=7",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "mobx": {
+      "optional": true
+    },
+    "mobx-react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.4.0",
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "jsdom": "^24.0.0",
+    "mobx": "^6.13.0",
+    "mobx-react": "^7.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.5.0",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.0"
+  }
+}
