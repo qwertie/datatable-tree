@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es2020",
+    "target": "es2017",
     "module": "esnext",
     "lib": ["dom", "dom.iterable", "esnext"],
     "moduleResolution": "bundler",
@@ -14,7 +14,9 @@
     "downlevelIteration": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "noEmit": true
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": { "datatable-b": ["src/index.ts"] }
   },
-  "include": ["src", "examples"]
+  "include": ["src", "docs"]
 }

@@ -1,16 +1,16 @@
 import React, { createContext, useMemo, useRef } from 'react';
 
-import { useTableConfig } from './config';
-import { useStatefulObjectIfNotGivenBy } from './hooks';
-import { ISet } from './interfaces';
+import { useTableConfig } from './config.js';
+import { useStatefulObjectIfNotGivenBy } from './hooks.js';
+import { ISet } from './interfaces.js';
 import {
     defaultRenderItem as defaultRenderItem_, ListCore, ListCoreProps, ListItemProps,
     ModifiedListItemProps, useListCoreStyles
-} from './ListBox';
-import { asAction, getReactivityAdapter, reactive, useWatched } from './reactivity';
-import { classAndStyle, Styles } from './styles';
-import { TableTheme, useThemeProps } from './theme';
-import { cx, mapMap, nully, toggleSetMembership } from './util';
+} from './ListBox.js';
+import { asAction, getReactivityAdapter, reactive, useWatched } from './reactivity.js';
+import { classAndStyle, Styles } from './styles.js';
+import { TableTheme, useThemeProps } from './theme.js';
+import { cx, mapMap, nully, toggleSetMembership } from './util.js';
 
 /** Each item in a TreeList or DataTable is wrapped in one of these objects.
  *  They are transient: new TreeItems are created during each render. 
@@ -144,7 +144,8 @@ export interface TreeListAuxProps<T, K=T, ItemProps=DefaultItemProps> extends
      *  If `RenderItem` is provided, these props are forwarded to it. In a `<DataTable>`,
      *  any styles in this object are applied to the row as a whole, not to each cell. */
     itemProps?: ItemProps | ((item: TreeItem<T>) => ItemProps | undefined);
-    /** Number of pixels to indent per level of nesting (default: 20) */
+    /** Number of pixels to indent per level of nesting (default: the theme's `treeIndent`,
+     *  i.e. the --dtbl-indent CSS variable, which itself defaults to 20) */
     indentPerLevel?: number;
 }
 
@@ -343,11 +344,16 @@ export function TreeList<T, K=T, ItemProps extends Styles=DefaultItemProps>(
 }
 
 export function renderTreeIndent<T>(this: TreeItemProps<T,any,any>) {
-    const indentPerLevel = this.parentProps.indentPerLevel ?? 20;
+    // The indent comes from the `indentPerLevel` prop, or else the theme (see TableMetrics)
+    const ipl = this.parentProps.indentPerLevel;
+    const indent = ipl != null ? `${ipl}px` : 'var(--dtbl-indent, 20px)';
+    const expanderWidth = `calc(12px + ${indent})`;
     return (
-        <div style={{ display: 'inline-block', marginLeft: this.item.depth * indentPerLevel, minWidth: 12 + indentPerLevel }}>
+        <div style={{ display: 'inline-block',
+                marginLeft: this.item.depth === 0 ? 0 : `calc(${indent} * ${this.item.depth})`,
+                minWidth: expanderWidth }}>
             {this.item.children == null ? undefined :
-                <TreeExpanderButton width={12 + indentPerLevel} isExpanded={this.isExpanded}
+                <TreeExpanderButton width={expanderWidth} isExpanded={this.isExpanded}
                     toggleExpanded={() => this.toggleExpanded()}/>
             }
         </div>);
@@ -355,7 +361,7 @@ export function renderTreeIndent<T>(this: TreeItemProps<T,any,any>) {
 
 /** The expand/collapse button in tree cells. The button itself comes from
  *  `TableConfig.renderIconButton` and the icons from `TableConfig.icons`. */
-function TreeExpanderButton(p: { width: number, isExpanded: boolean, toggleExpanded: () => void }) {
+function TreeExpanderButton(p: { width: number|string, isExpanded: boolean, toggleExpanded: () => void }) {
     const { icons, renderIconButton } = useTableConfig();
     return renderIconButton({
         onClick: e => { p.toggleExpanded(); e.stopPropagation(); },

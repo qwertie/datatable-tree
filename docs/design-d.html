@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>datatable-b — React tables, tree grids and lists · design D</title>
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./design-d.css">
+</head>
+<body data-default-theme="light">
+<header class="hero">
+    <h1><code>datatable-b</code></h1>
+    <p class="tagline">Sortable, resizable, virtualizable tables, tree grids and lists for React —
+        with pluggable reactivity (plain React or MobX) and CSS-variable theming.</p>
+    <nav>
+        <a class="primary" href="manual.html">Read the manual</a>
+        <a href="#live-demo">Try it live</a>
+        <a href="https://github.com/qwertie" title="Source repository coming soon">Source (coming soon)</a>
+    </nav>
+</header>
+<main>
+    <section id="features">
+        <h2>Features</h2>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Sorting</h3>
+                <p>User just clicks column header. Secondary and tertiary ordering just works.</p>
+            </div>
+            <figure><img src="./sortable.gif" alt="Clicking column headers to sort a table"
+                width="770" height="237" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Column Resizing</h3>
+                <p>You pick a size; user can resize. Unclaimed space is distributed among columns.</p>
+            </div>
+            <figure><img src="./resizeable.gif" alt="Dragging a column edge to resize it"
+                width="977" height="135" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Tree nesting</h3>
+                <p>A table and tree at the same time. Write it how you want: as a function that
+                    gets each item's parent, or as a function that gets each item's children.
+                    Children can be collapsed.</p>
+            </div>
+            <figure><img src="./nestable.gif" alt="Expanding and collapsing rows of a tree grid"
+                width="929" height="456" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Multiple row types</h3>
+                <p>Use different row configurations to support multiple data types in the same table</p>
+                <p class="note"><i>In this example, the first row has value <code>null</code>
+                    which is rendered as a special "All 3" row</i></p>
+            </div>
+            <figure><img src="./heterogeneity.gif" alt="A table mixing several kinds of rows"
+                width="1162" height="429" loading="lazy"></figure>
+        </article>
+
+        <article class="feature no-gif">
+            <h3>Virtualization</h3>
+            <p>Up to 10,000 rows: <i>virtualization delays rendering to improve perf, but it's
+                not designed for huge datasets</i> — <a href="#live-demo">scroll 10,000 rows below</a></p>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Trees and lists</h3>
+                <p><code>DataTable</code> is built on simpler <code>ListBox</code>/<code>TreeList</code>
+                    components</p>
+            </div>
+            <figure><img src="./lists-and-trees.gif" alt="ListBox and TreeList components"
+                width="833" height="477" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Standard HTML</h3>
+                <p>Unlike some systems, you can style DataTable with CSS like anything else</p>
+            </div>
+            <figure><img src="./standard-html.gif" alt="Styling a DataTable with ordinary CSS"
+                width="1008" height="671" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Custom rendering</h3>
+                <p>It's just normal React content</p>
+            </div>
+            <figure><img src="./custom-render.gif" alt="Custom React content rendered in cells"
+                width="981" height="447" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Pinning &amp; col-spans</h3>
+                <p>Just use <code>position: 'sticky'</code> in the style of the column's
+                    <code>cellProps</code>. Merge cells horizontally with <code>getColSpan</code>.</p>
+            </div>
+            <figure><img src="./pinning-and-colspans.gif" alt="A pinned column and merged cells"
+                width="1363" height="411" loading="lazy"></figure>
+        </article>
+
+        <article class="feature no-gif">
+            <h3>Themes</h3>
+            <p><a href="#live-demo">Try them below</a> — color schemes and metrics (spacing, tree
+                indent) are separate, so they mix and match with one line of code.</p>
+        </article>
+    </section>
+
+    <section id="live-demo">
+        <h2>Try it — every example is editable</h2>
+        <p class="hint">Pick a theme, then hit ✎ Edit on any example to change its code right
+            here in the page.</p>
+        <div id="demo-root"><p class="hint">Loading demo…</p></div>
+        <script type="module" src="./demo.tsx"></script>
+    </section>
+
+    <section id="tour">
+        <h2>Sixty-second tour</h2>
+        <pre><code>import { DataTable } from 'datatable-b';
+
+&lt;DataTable
+    list={files}
+    selMode="multi"
+    columns={[
+        { name: 'name', heading: 'Name', width: 300, isTreeCol: true },
+        { name: 'size', heading: 'Size', width: 100 },
+    ]}
+    getParents={f =&gt; getParentPathsOf(f.folderPath, '/', true)}
+/&gt;</code></pre>
+        <p>See the <a href="manual.html">manual</a> for the common usage patterns
+            (plain tables, tree grids, multiple row types, theming, MobX integration), and the
+            extensive documentation comments in the source code for full reference detail.</p>
+    </section>
+</main>
+<footer>MIT licensed · © 2026 David Piepgrass and Barreleye Software Inc.</footer>
+<aside class="design-picker">Design:
+    <a href="./index.html">A</a>
+    <a href="./design-b.html">B</a>
+    <a href="./design-c.html">C</a>
+    <a href="./design-d.html" class="current">D</a>
+</aside>
+</body>
+</html>

@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo } from 'react';
 
-import { useForceUpdate } from './hooks';
-import { ISet } from './interfaces';
-import { nully } from './util';
+import { useForceUpdate } from './hooks.js';
+import { ISet } from './interfaces.js';
+import { nully } from './util.js';
 
 /**
  *  Reactivity adapter

@@ -1,0 +1,26 @@
+/* Design D — "Field notes": monospace headings, sharp edges, hard offset shadows,
+ * amber accent. Brutalist-technical. */
+:root {
+    --pg-bg: #fdfcf8;
+    --pg-fg: #16181a;
+    --pg-muted: #5c6166;
+    --pg-accent: #b45309;
+    --pg-accent-contrast: #ffffff;
+    --pg-card: #ffffff;
+    --pg-border: #16181a;
+    --pg-button-border: 1.5px solid #16181a;
+    --pg-card-border: 1.5px solid #16181a;
+    --pg-radius: 0px;
+    --pg-shadow: 4px 4px 0 rgba(22, 24, 26, 0.9);
+    --pg-code-bg: #f3efe4;
+    --pg-error: #c43c3c;
+    --pg-font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --pg-font-heading: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+.hero h1 { font-size: 2.4rem; }
+h2::before { content: '§ '; color: var(--pg-accent); }
+.feature img { box-shadow: none; }
+pre { box-shadow: var(--pg-shadow); }
+.theme-button.active { background: var(--pg-accent); color: #fff; }
+.design-picker { border-radius: 0; box-shadow: var(--pg-shadow); }
+.design-picker a { border-radius: 0; }

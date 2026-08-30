@@ -2,22 +2,22 @@ import { createContext, CSSProperties, ReactNode, Ref, RefObject, useContext, us
 
 import { Holder } from 'holders';
 
-import { useTableConfig } from './config';
-import { Draggable } from './Draggable';
-import { coalesce, useForceUpdate } from './hooks';
-import { IMapSource } from './interfaces';
-import { useListCoreStyles } from './ListBox';
-import { VirtualizationSettings } from './ListVirtualizer';
+import { useTableConfig } from './config.js';
+import { Draggable } from './Draggable.js';
+import { coalesce, useForceUpdate } from './hooks.js';
+import { IMapSource } from './interfaces.js';
+import { useListCoreStyles } from './ListBox.js';
+import { VirtualizationSettings } from './ListVirtualizer.js';
 import {
     getReactivityAdapter, reactive, useComputed, useWatched, WatchableArrayLike
-} from './reactivity';
-import { classAndStyle, Styles } from './styles';
-import { TableTheme, useThemeProps } from './theme';
+} from './reactivity.js';
+import { classAndStyle, Styles } from './styles.js';
+import { TableTheme, useThemeProps } from './theme.js';
 import {
     getSelectionClass, TreeItem, TreeItemM, TreeItemProps, TreeListAuxProps, TreeListCore,
     TreeListMainProps
-} from './TreeList';
-import { cx, newObjectWithPrototype, nully, Optionalize } from './util';
+} from './TreeList.js';
+import { cx, newObjectWithPrototype, nully, Optionalize } from './util.js';
 
 /**
  *  `DataTable` overview
@@ -863,7 +863,7 @@ export function DefaultDataTableHeading(p: DataTableHeadingProps<any,any,any>) {
     let sortIcon;
     if (!p.column.noSort) {
         const sortIndicator = p.getColumnSortIndicator(p.column.name);
-        style = { ...style, paddingRight: 12, cursor: 'pointer' } as CSSProperties;
+        style = { ...style, paddingRight: 16, cursor: 'pointer' } as CSSProperties;
         draggableStyle = { right: -10 };
 
         if (sortIndicator != null) {

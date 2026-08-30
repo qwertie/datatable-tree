@@ -8,8 +8,12 @@ tables and tree grids, with
   the MobX adapter (`datatable-b/mobx`) to make every component an `observer`.
 - **CSS-variable theming** — all structural styling ships in `datatable.css` under stable
   `.dtbl-*` class names; every color/spacing decision reads a `--dtbl-*` variable, so several
-  distinctively-styled table "base styles" can coexist in one app. `lightTheme` and `darkTheme`
-  are included.
+  distinctively-styled table "base styles" can coexist in one app. Color schemes
+  (`TableColors`) come in plain, gray and amber families, each with light, dark and `auto`
+  presets (auto follows the browser's light/dark preference via CSS `light-dark()`); metrics
+  (`TableMetrics`: `defaultMetrics`, `compactMetrics`, and row striping via `stripedRows` —
+  spacing, tree indent, stripes) are independent and combine with color schemes by object
+  spread. Complete themes such as `darkTheme` and `autoTheme` are included too.
 - **Trees as easily as tables** — provide `getChildren` or `getParents` and mark one column
   `isTreeCol`; parents expand/collapse, and different row types can configure cells per-type
   via `getRowConfig`.
@@ -19,8 +23,32 @@ tables and tree grids, with
 The library is a layered stack — `ListBox`/`ListCore` (selection) → `TreeList`/`TreeListCore`
 (nesting) → `DataTable`/`DataTableCore` (columns) — and every layer is exported and usable on
 its own. Start with the big doc comment in [`src/DataTable.tsx`](src/DataTable.tsx), which
-includes a complete multi-row-type "file browser" example. A rendered manual with a live demo
-is in [`docs/`](docs/) (see `docs/manual.md`).
+includes a complete multi-row-type "file browser" example. The manual and live-demo homepage
+sources are in [`docs/`](docs/) (see `docs/manual.md`); `docs-built/` is their build output —
+never edit it by hand.
+
+## Requirements
+
+React 16.14 or newer. The floor is set by the two oldest things this library uses: hooks
+(React 16.8) and the automatic JSX runtime, `react/jsx-runtime` (React 17, backported to
+16.14). Nothing here calls a React 18 API.
+
+`dist/` is ES2017 ESM. The target is deliberately below the syntax this source uses, so that
+the published code contains no optional chaining or nullish coalescing: webpack 4 and other
+older parsers choke on those, and because bundlers exclude `node_modules` from Babel by
+default, the resulting failure would reach the browser instead of the build. ES2017 still
+emits arrow functions, `let`/`const` and `class`, so a consumer who must ship ES5 does need
+to run this package through Babel/SWC rather than excluding it:
+
+```js
+// webpack: transpile us too, instead of exclude: /node_modules/
+exclude: /node_modules\/(?!datatable-b)/
+```
+
+Preact works, because this library imports `react` and never `react-dom`. Alias `react` and
+`react/jsx-runtime` to `preact/compat` and `preact/compat/jsx-runtime` the way you already
+would, and no further shims are needed. The `datatable-b/mobx` entry point is the exception:
+it pulls in `mobx-react`, whose own requirements apply.
 
 ## Quick start
 
@@ -29,7 +57,8 @@ npm install datatable-b
 ```
 
 ```tsx
-import { DataTable } from 'datatable-b';   // also imports datatable.css (bundler required)
+import 'datatable-b/datatable.css';        // once, anywhere in your app
+import { DataTable } from 'datatable-b';
 
 <DataTable
     list={files}
@@ -56,13 +85,18 @@ root.render(
 ```
 
 Every module is also published as its own subpath, so you can import one widget instead of 
-everything. Note that importing `from 'datatable-b'` will import `datatable.css` implicitly;
-if you're using subpath imports you'll have to get it separately:
+everything:
 
 ```tsx
-import 'datatable-b/datatable.css';
 import { TreeList } from 'datatable-b/TreeList';
 ```
+
+No entry point imports `datatable.css` for you. A CSS import inside library code makes the
+package unloadable by anything without a CSS-aware bundler — which is what breaks plain Node,
+server-side rendering, and a consumer's `vitest` run — so importing it is your job, once, as
+the quick start shows. This also retires an old hazard: when the entry point did import it,
+adding a `sideEffects` field to package.json made Vite on Windows tree-shake that import away
+and silently produce unstyled tables.
 
 ## Developing
 
@@ -71,7 +105,9 @@ npm install       # note: .npmrc sets legacy-peer-deps
 npm test          # vitest (jsdom)
 npm run typecheck
 npm run build     # emits dist/ (tsc + datatable.css)
-npm run build:demo # rebuilds the live demo in docs/ from examples/
+npm run dev       # dev server on docs/ with live reload (edits to src/ apply too)
+npm run build:demo # rebuilds the demo/docs site: docs/ (source) -> docs-built/ (output)
+npm run serve     # build:demo, then serve docs-built/ so you see the current sources
 ```
 
 ## Using this repo inside a bigger repo (git-subrepo)

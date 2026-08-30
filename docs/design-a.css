@@ -1,0 +1,26 @@
+/* Design A — "Midnight": dark, Raleway, teal-green accent, matches the Barreleye app's look. */
+:root {
+    --pg-bg: #0e1211;
+    --pg-fg: #e6ebe9;
+    --pg-muted: #8fa39c;
+    --pg-accent: #3fd0b0;
+    --pg-accent-contrast: #06231c;
+    --pg-card: #151a19;
+    --pg-border: #26302c;
+    --pg-radius: 12px;
+    --pg-code-bg: #1c2422;
+    --pg-error: #ff7a70;
+    --pg-font-body: 'Raleway', system-ui, sans-serif;
+    --pg-font-heading: 'Raleway', system-ui, sans-serif;
+}
+/* A soft green glow behind the hero */
+body {
+    background-image: radial-gradient(1100px 520px at 50% -120px, rgba(11, 58, 46, 0.55), transparent 70%);
+    background-repeat: no-repeat;
+}
+.hero h1 { font-weight: 700; }
+.hero nav a.primary { font-weight: 600; }
+h2 {
+    border-bottom: 1px solid var(--pg-border);
+    padding-bottom: 8px;
+}

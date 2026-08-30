@@ -2,9 +2,9 @@ import { useRef, useState } from 'react';
 
 import { Holder } from 'holders';
 
-import { useUnmountHandler } from './hooks';
-import { reactive } from './reactivity';
-import { omit } from './util';
+import { useUnmountHandler } from './hooks.js';
+import { reactive } from './reactivity.js';
+import { omit } from './util.js';
 
 export type DraggableProps = React.HTMLAttributes<HTMLDivElement> & {
     xValue?: Holder<number>,

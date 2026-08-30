@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 
 import { describe, expect, test } from 'vitest';
 
-import { combineComparers, compareByLocale, heterogeneousCompare } from '../DataTable';
+import { combineComparers, compareByLocale, heterogeneousCompare } from '../DataTable.js';
 
 /** Makes a comparator that compares by the given field selector(s). */
 function getFieldComparison<T>(selector: (t: T) => any) {

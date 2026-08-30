@@ -4,7 +4,12 @@
     "noEmit": false,
     "declaration": true,
     "outDir": "dist",
-    "moduleResolution": "bundler"
+    // nodenext (rather than the base config's "bundler") makes tsc *enforce* the explicit
+    // .js extensions that Node's ESM resolver requires, so the published package cannot
+    // silently regress into being loadable only by a bundler. Only this config gets it:
+    // tsconfig.json also covers docs/, which uses Vite-only specifiers like `?raw`.
+    "module": "nodenext",
+    "moduleResolution": "nodenext"
   },
   "include": ["src"],
   "exclude": ["src/tests"]

@@ -5,17 +5,17 @@ import { Holder } from 'holders';
 import {
     coalesce, useForceUpdate, useHeldStateIfNotGivenBy, useIsReadOnlyContext,
     useStatefulObjectIfNotGivenBy
-} from './hooks';
-import { ISet } from './interfaces';
+} from './hooks.js';
+import { ISet } from './interfaces.js';
 import {
     ListVirtualItem, ListVirtualizer, ListVirtualSlot, VirtualizationSettings
-} from './ListVirtualizer';
-import { getReactivityAdapter, reactive, useWatched } from './reactivity';
-import { classAndStyle, Styles } from './styles';
-import { TableTheme, useThemeProps } from './theme';
-import { cx, isCtrlOrCmd, nully } from './util';
+} from './ListVirtualizer.js';
+import { getReactivityAdapter, reactive, useWatched } from './reactivity.js';
+import { classAndStyle, Styles } from './styles.js';
+import { TableTheme, useThemeProps } from './theme.js';
+import { cx, isCtrlOrCmd, nully } from './util.js';
 
-import type { TreeItemProps, TreeItem } from './TreeList';
+import type { TreeItemProps, TreeItem } from './TreeList.js';
 
 // List => TreeList => DataTable
 

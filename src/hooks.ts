@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useReducer, useRef, useState } fr
 
 import { Holder } from 'holders';
 
-import { nully } from './util';
+import { nully } from './util.js';
 
 export function useForceUpdate(): () => void {
     return useReducer(i => i + 1, 0)[1];

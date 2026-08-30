@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { ListVirtualizer } from '../ListVirtualizer';
+import { ListVirtualizer } from '../ListVirtualizer.js';
 
 describe('ListVirtualizer.buildPlan', () => {
     test('collapses contiguous non-visible items', () => {

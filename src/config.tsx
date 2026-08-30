@@ -1,6 +1,6 @@
 import React, { createContext, CSSProperties, ReactNode, useContext, useMemo } from 'react';
 
-import type { TableTheme } from './theme';
+import type { TableTheme } from './theme.js';
 
 /**
  *  TableConfig
@@ -64,11 +64,21 @@ export function TableConfig(p: TableConfigValue & { children: ReactNode }) {
     return <TableConfigContext.Provider value={merged}>{p.children}</TableConfigContext.Provider>;
 }
 
+/** A chevron similar to typical icon-font arrows, but with no icon-font dependency. */
+function chevron(points: string) {
+    return (
+        <svg className="dtbl-glyph-svg" viewBox="0 0 24 24" width="1.25em" height="1.25em"
+            aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2"
+            strokeLinecap="round" strokeLinejoin="round">
+            <polyline points={points}/>
+        </svg>);
+}
+
 const defaultIcons: Required<TableIcons> = {
-    sortAscending: <span className="dtbl-glyph">▲</span>,
-    sortDescending: <span className="dtbl-glyph">▼</span>,
-    expanded: <span className="dtbl-glyph">▾</span>,
-    collapsed: <span className="dtbl-glyph">▸</span>,
+    sortAscending: chevron('6.5 14.5 12 9 17.5 14.5'),
+    sortDescending: chevron('6.5 9.5 12 15 17.5 9.5'),
+    expanded: chevron('6.5 9.5 12 15 17.5 9.5'),
+    collapsed: chevron('9.5 6.5 15 12 9.5 17.5'),
 };
 
 function defaultRenderIconButton(props: TableIconButtonProps) {

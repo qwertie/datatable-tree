@@ -22,20 +22,18 @@
       "default": "./dist/*.js"
     }
   },
-  "sideEffects": [
-    "*.css"
-  ],
   "files": [
     "dist",
     "src"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && cp src/datatable.css dist/",
+    "build": "tsc -p tsconfig.build.json && node -e \"require('fs').copyFileSync('src/datatable.css', 'dist/datatable.css')\"",
     "test": "vitest --reporter=dot --watch=false",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
+    "dev": "vite",
     "build:demo": "vite build",
-    "serve": "vite preview"
+    "serve": "npm run build:demo && vite preview"
   },
   "keywords": [
     "react",
@@ -54,7 +52,7 @@
   "peerDependencies": {
     "mobx": ">=6",
     "mobx-react": ">=7",
-    "react": ">=18"
+    "react": ">=16.14"
   },
   "peerDependenciesMeta": {
     "mobx": {
@@ -75,6 +73,7 @@
     "mobx-react": "^7.6.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "sucrase": "^3.35.1",
     "typescript": "^5.5.0",
     "vite": "^5.4.21",
     "vitest": "^2.1.0"

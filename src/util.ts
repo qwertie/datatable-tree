@@ -1,4 +1,4 @@
-import { IMapSource, ISet } from './interfaces';
+import { IMapSource, ISet } from './interfaces.js';
 
 /** Shorthand for `null | undefined`, i.e. the states a value can have when it's absent. */
 export type nully = null | undefined;

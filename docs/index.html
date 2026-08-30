@@ -4,76 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>datatable-b — React tables, tree grids and lists</title>
-<style>
-    :root {
-        --fg: #1c2733; --bg: #ffffff; --muted: #5a6b7d; --accent: #0b6e5e;
-        --card: #f4f7f9; --border: #dde5ec;
-    }
-    @media (prefers-color-scheme: dark) {
-        :root { --fg: #e3e9ef; --bg: #16191c; --muted: #9db0c0; --accent: #35c3a9;
-                --card: #1f2429; --border: #333c44; }
-    }
-    * { box-sizing: border-box; }
-    body {
-        margin: 0; color: var(--fg); background: var(--bg);
-        font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif;
-    }
-    header { text-align: center; padding: 56px 16px 28px; }
-    header h1 { font-size: 2.6rem; margin: 0 0 8px; letter-spacing: -0.5px; }
-    header h1 code { color: var(--accent); background: none; font-size: inherit; }
-    .tagline { font-size: 1.2rem; color: var(--muted); max-width: 44rem; margin: 0 auto; }
-    nav { margin-top: 18px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    nav a, .theme-button {
-        display: inline-block; padding: 8px 18px; border-radius: 8px; text-decoration: none;
-        border: 1px solid var(--border); color: var(--fg); background: var(--card);
-        font-size: 0.95rem; cursor: pointer;
-    }
-    nav a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .theme-button.active { outline: 2px solid var(--accent); }
-    main { max-width: 62rem; margin: 0 auto; padding: 0 16px 64px; }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-                gap: 14px; padding: 0; margin: 28px 0; list-style: none; }
-    .features li { background: var(--card); border: 1px solid var(--border);
-                   border-radius: 10px; padding: 14px 16px; }
-    .features b { color: var(--accent); }
-    h2 { margin-top: 44px; }
-    h3 { margin-top: 28px; }
-    .hint { color: var(--muted); font-size: 0.92rem; }
-    #demo-root table { font-size: 0.95rem; }
-    pre { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-          padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; }
-    footer { text-align: center; color: var(--muted); padding: 24px; font-size: 0.9rem;
-             border-top: 1px solid var(--border); }
-    a { color: var(--accent); }
-</style>
-  <script type="module" crossorigin src="./assets/index-BpkjaP9s.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- design-font -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap"><!-- design-font -->
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./design-a.css">
 </head>
-<body>
-<header>
+<body data-default-theme="dark">
+<header class="hero">
     <h1><code>datatable-b</code></h1>
     <p class="tagline">Sortable, resizable, virtualizable tables, tree grids and lists for React —
         with pluggable reactivity (plain React or MobX) and CSS-variable theming.</p>
     <nav>
         <a class="primary" href="manual.html">Read the manual</a>
+        <a href="#live-demo">Try it live</a>
         <a href="https://github.com/qwertie" title="Source repository coming soon">Source (coming soon)</a>
     </nav>
 </header>
 <main>
-    <ul class="features">
-        <li><b>Layered:</b> ListBox → TreeList → DataTable; every layer exported and usable alone.</li>
-        <li><b>Trees made easy:</b> just <code>getChildren</code> or <code>getParents</code> plus one
-            <code>isTreeCol</code> column; mixed row types via <code>getRowConfig</code>.</li>
-        <li><b>No lock-in:</b> no UI-kit dependency; icons &amp; buttons injectable once via
-            <code>&lt;TableConfig&gt;</code>; reactivity via adapter (MobX optional).</li>
-        <li><b>Themeable:</b> stable <code>.dtbl-*</code> classes + <code>--dtbl-*</code> variables;
-            multiple distinct table styles can coexist on one page.</li>
-    </ul>
+    <section id="features">
+        <h2>Features</h2>
 
-    <h2>Live demo</h2>
-    <div id="demo-root"><p class="hint">Loading demo…</p></div>
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Sorting</h3>
+                <p>User just clicks column header. Secondary and tertiary ordering just works.</p>
+            </div>
+            <figure><img src="./sortable.gif" alt="Clicking column headers to sort a table"
+                width="770" height="237" loading="lazy"></figure>
+        </article>
 
-    <h2>Sixty-second tour</h2>
-    <pre><code>import { DataTable } from 'datatable-b';
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Column Resizing</h3>
+                <p>You pick a size; user can resize. Unclaimed space is distributed among columns.</p>
+            </div>
+            <figure><img src="./resizeable.gif" alt="Dragging a column edge to resize it"
+                width="977" height="135" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Tree nesting</h3>
+                <p>A table and tree at the same time. Write it how you want: as a function that
+                    gets each item's parent, or as a function that gets each item's children.
+                    Children can be collapsed.</p>
+            </div>
+            <figure><img src="./nestable.gif" alt="Expanding and collapsing rows of a tree grid"
+                width="929" height="456" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Multiple row types</h3>
+                <p>Use different row configurations to support multiple data types in the same table</p>
+                <p class="note"><i>In this example, the first row has value <code>null</code>
+                    which is rendered as a special "All 3" row</i></p>
+            </div>
+            <figure><img src="./heterogeneity.gif" alt="A table mixing several kinds of rows"
+                width="1162" height="429" loading="lazy"></figure>
+        </article>
+
+        <article class="feature no-gif">
+            <h3>Virtualization</h3>
+            <p>Up to 10,000 rows: <i>virtualization delays rendering to improve perf, but it's
+                not designed for huge datasets</i> — <a href="#live-demo">scroll 10,000 rows below</a></p>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Trees and lists</h3>
+                <p><code>DataTable</code> is built on simpler <code>ListBox</code>/<code>TreeList</code>
+                    components</p>
+            </div>
+            <figure><img src="./lists-and-trees.gif" alt="ListBox and TreeList components"
+                width="833" height="477" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Standard HTML</h3>
+                <p>Unlike some systems, you can style DataTable with CSS like anything else</p>
+            </div>
+            <figure><img src="./standard-html.gif" alt="Styling a DataTable with ordinary CSS"
+                width="1008" height="671" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Custom rendering</h3>
+                <p>It's just normal React content</p>
+            </div>
+            <figure><img src="./custom-render.gif" alt="Custom React content rendered in cells"
+                width="981" height="447" loading="lazy"></figure>
+        </article>
+
+        <article class="feature">
+            <div class="feature-text">
+                <h3>Pinning &amp; col-spans</h3>
+                <p>Just use <code>position: 'sticky'</code> in the style of the column's
+                    <code>cellProps</code>. Merge cells horizontally with <code>getColSpan</code>.</p>
+            </div>
+            <figure><img src="./pinning-and-colspans.gif" alt="A pinned column and merged cells"
+                width="1363" height="411" loading="lazy"></figure>
+        </article>
+
+        <article class="feature no-gif">
+            <h3>Themes</h3>
+            <p><a href="#live-demo">Try them below</a> — color schemes and metrics (spacing, tree
+                indent) are separate, so they mix and match with one line of code.</p>
+        </article>
+    </section>
+
+    <section id="live-demo">
+        <h2>Try it — every example is editable</h2>
+        <p class="hint">Pick a theme, then hit ✎ Edit on any example to change its code right
+            here in the page.</p>
+        <div id="demo-root"><p class="hint">Loading demo…</p></div>
+        <script type="module" src="./demo.tsx"></script>
+    </section>
+
+    <section id="tour">
+        <h2>Sixty-second tour</h2>
+        <pre><code>import { DataTable } from 'datatable-b';
 
 &lt;DataTable
     list={files}
@@ -84,10 +136,17 @@
     ]}
     getParents={f =&gt; getParentPathsOf(f.folderPath, '/', true)}
 /&gt;</code></pre>
-    <p>See the <a href="manual.html">manual</a> for the common usage patterns
-        (plain tables, tree grids, multiple row types, theming, MobX integration), and the
-        extensive documentation comments in the source code for full reference detail.</p>
+        <p>See the <a href="manual.html">manual</a> for the common usage patterns
+            (plain tables, tree grids, multiple row types, theming, MobX integration), and the
+            extensive documentation comments in the source code for full reference detail.</p>
+    </section>
 </main>
 <footer>MIT licensed · © 2026 David Piepgrass and Barreleye Software Inc.</footer>
+<aside class="design-picker">Design:
+    <a href="./index.html" class="current">A</a>
+    <a href="./design-b.html">B</a>
+    <a href="./design-c.html">C</a>
+    <a href="./design-d.html">D</a>
+</aside>
 </body>
 </html>

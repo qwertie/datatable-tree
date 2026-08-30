@@ -3,7 +3,7 @@
 import { computed, observable, runInAction } from 'mobx';
 import { observer } from 'mobx-react';
 
-import { ReactivityAdapter } from './reactivity';
+import { ReactivityAdapter } from './reactivity.js';
 
 /** A `ReactivityAdapter` backed by MobX. Install it once at app startup, before rendering:
  *

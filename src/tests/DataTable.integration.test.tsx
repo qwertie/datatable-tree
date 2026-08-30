@@ -5,10 +5,10 @@ import '@testing-library/jest-dom/vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
 
-import { TableConfig } from '../config';
-import { DataTable, DataTableColumn, SortDirection } from '../DataTable';
-import { WatchableArray, WatchableSet } from '../reactivity';
-import { darkTheme } from '../theme';
+import { TableConfig } from '../config.js';
+import { DataTable, DataTableColumn, SortDirection } from '../DataTable.js';
+import { WatchableArray, WatchableSet } from '../reactivity.js';
+import { darkTheme } from '../theme.js';
 
 afterEach(cleanup); // Unmounts React trees that were mounted with render.
 

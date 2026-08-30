@@ -116,20 +116,37 @@ import { TableConfig, darkTheme } from 'datatable-b';
 </TableConfig>
 ```
 
-Defaults: unicode glyphs (▲ ▼ ▾ ▸) and a plain round-hover `<button>`.
+Defaults: small dependency-free inline SVG chevrons and a plain round-hover `<button>`.
 
 ## Theming
 
-A `TableTheme` is a typed bundle of the `--dtbl-*` CSS variables (row background, borders,
-selection colors, paddings, resize cursor...). Variables are applied to the component's outer
-element — never globally — so differently-themed tables coexist freely:
+A `TableTheme` is a typed bundle of the `--dtbl-*` CSS variables, split into two independent
+halves that combine with an object spread:
+
+- `TableColors` — the color scheme: row/header backgrounds, text, borders, selection and hover
+  colors, resize cursor, and `colorScheme` (the CSS `color-scheme` of the container). Presets
+  come in three families — plain (`lightColors`, the default look with green selection on
+  white, and `darkColors`), gray (`lightGrayColors`: gray header band, blue selection;
+  `darkGrayColors`) and amber (`lightAmberColors`: cream rows; `darkAmberColors`) — plus an
+  `auto` variant of each (`autoColors`, `autoGrayColors`, `autoAmberColors`) that follows the
+  browser's light/dark preference with no JavaScript, using CSS `light-dark()` (all major
+  browsers since mid-2024).
+- `TableMetrics` — everything else: `cellPadding`, `itemPadding`, `treeIndent` (pixels per
+  tree level) and `stripeBackground` (a tint over alternating table rows; translucent values work
+  over any color scheme). Presets: `defaultMetrics`, `compactMetrics`, and the add-on
+  `stripedRows`, e.g. `{ ...darkTheme, ...stripedRows }`.
+
+Complete themes combining the two are also exported: `lightTheme` (equals the un-themed
+default), `darkTheme`, `autoTheme`, `lightGrayTheme`, `darkGrayTheme`, `autoGrayTheme`,
+`lightAmberTheme`, `darkAmberTheme`, `autoAmberTheme`. Variables are applied to the
+component's outer element — never globally — so differently-themed tables coexist freely:
 
 ```tsx
-import { lightTheme, darkTheme, TableTheme } from 'datatable-b';
+import { darkTheme, darkColors, compactMetrics, TableTheme } from 'datatable-b';
 
-const compact: TableTheme = { ...lightTheme, cellPadding: '2px 6px' };
+const compactDark: TableTheme = { ...darkColors, ...compactMetrics };
 
-<DataTable theme={compact} .../>          // per table
+<DataTable theme={compactDark} .../>          // per table
 <TableConfig theme={darkTheme}>...</TableConfig>   // subtree default
 ```
 

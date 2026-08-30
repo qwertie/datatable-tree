@@ -1,8 +1,9 @@
 /* datatable-b structural stylesheet.
  *
  * All class names are stable and prefixed with `dtbl-`. Colors and spacing read CSS custom
- * properties (--dtbl-*) whose fallback values equal the built-in light theme; see theme.ts
- * for the TableTheme type that sets these variables on a container element. */
+ * properties (--dtbl-*) whose fallback values equal the built-in default theme
+ * (`lightTheme`, except that the fallback text color is `inherit`); see theme.ts for
+ * the TableTheme type that sets these variables on a container element. */
 
 /* Scrollable wrapper rendered by <DataTable> */
 .dtbl-outer {
@@ -17,19 +18,23 @@
     width: 100%;
     table-layout: fixed;
     border-spacing: 0;
+    /* Line up digits vertically in numeric columns (fonts with proportional or old-style
+     * figures otherwise make number columns look ragged) */
+    font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Table rows, including the header row. dtbl-row-padded is the default; dtbl-row is used
  * when the `noPadding` item prop is set. */
 .dtbl-row, .dtbl-row-padded {
     text-align: left;
+    color: var(--dtbl-text, inherit);
     background-color: var(--dtbl-row-bg, #ffffff);
 }
 .dtbl-row td, .dtbl-row th,
 .dtbl-row-padded td, .dtbl-row-padded th {
     display: table-cell;
     vertical-align: middle;
-    border-bottom: var(--dtbl-row-border, 1px solid #dcdcdc);
+    border-bottom: var(--dtbl-row-border, 1px solid #d9e0dd);
 }
 .dtbl-row-padded td, .dtbl-row-padded th {
     padding: var(--dtbl-cell-padding, 6px 6px);
@@ -49,20 +54,42 @@
     font-weight: normal;
 }
 
-/* Selection state of rows/items. The class name is doubled to outrank the row background
- * above (and single-class rules in app stylesheets) regardless of rule order. */
+/* Base background and text color of every selectable row/item. List items need this too:
+ * without it (and with the state tints below replacing background-color, as they once did),
+ * translucent theme colors composited against the PAGE behind the table, so a dark table on
+ * a light page got light hovered rows under light text. */
+.dtbl-selected, .dtbl-unselected, .dtbl-parent-selected {
+    color: var(--dtbl-text, inherit);
+    background-color: var(--dtbl-row-bg, #ffffff);
+}
+/* Optional striping of alternate table rows, starting with the first (--dtbl-stripe-bg;
+ * default: transparent, i.e. off). Drawn as a background-image layer like the state tints
+ * below; :where() keeps specificity at (0,1,0) so the (0,2,0) selection/hover rules always
+ * replace the stripe on their row. */
+:where(tbody) > :where(.dtbl-row, .dtbl-row-padded):nth-child(odd) {
+    background-image: linear-gradient(var(--dtbl-stripe-bg, transparent),
+                                      var(--dtbl-stripe-bg, transparent));
+}
+
+/* Selection/hover states, drawn as a background-image layer so the (often translucent)
+ * tint composites over the base row background above, never over the page. The class name
+ * is doubled to outrank single-class rules in app stylesheets regardless of rule order. */
 .dtbl-selected.dtbl-selected {
-    background-color: var(--dtbl-selected-bg, #cee2f5);
+    background-image: linear-gradient(var(--dtbl-selected-bg, rgba(11, 58, 46, 0.22)),
+                                      var(--dtbl-selected-bg, rgba(11, 58, 46, 0.22)));
 }
 .dtbl-selected:hover {
-    background-color: var(--dtbl-hover-selected-bg, #bdd7f0);
+    background-image: linear-gradient(var(--dtbl-hover-selected-bg, rgba(11, 58, 46, 0.32)),
+                                      var(--dtbl-hover-selected-bg, rgba(11, 58, 46, 0.32)));
 }
 .dtbl-unselected:hover {
-    background-color: var(--dtbl-hover-unselected-bg, rgba(0, 0, 0, 0.06));
+    background-image: linear-gradient(var(--dtbl-hover-unselected-bg, rgba(11, 58, 46, 0.08)),
+                                      var(--dtbl-hover-unselected-bg, rgba(11, 58, 46, 0.08)));
 }
 /* Rows whose (grand)parent row is selected (see `highlightChildrenOfSelectedParents`) */
 .dtbl-parent-selected.dtbl-parent-selected {
-    background-color: var(--dtbl-parent-selected-bg, rgba(0, 0, 0, 0.06));
+    background-image: linear-gradient(var(--dtbl-parent-selected-bg, rgba(11, 58, 46, 0.08)),
+                                      var(--dtbl-parent-selected-bg, rgba(11, 58, 46, 0.08)));
 }
 
 /* Padding of list/tree items outside tables (unless the `noPadding` item prop is set) */
@@ -97,7 +124,8 @@
     bottom: 0;
     width: 8px;
     top: 0;
-    cursor: var(--dtbl-resize-cursor, col-resize);
+    /* The fallback is `defaultResizeCursor` from theme.ts; keep the two in sync. */
+    cursor: var(--dtbl-resize-cursor, url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAeCAYAAABe3VzdAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAGJoAABiaAZsyYXAAAAEbSURBVFhH7ZSLDsIgDAA3jf//wUZnb4GlEsbaTmUmuwSpPLobMMahI9M0zfUoSHUllPKU9kdqp+pHErwR6kJ7lr/Mvx0RkXuqFylNd8EtTsG9nIJ7aV40ta8qI3fU3Cljmjks4xiTn8Xdl8cSh1ZQJ7TA2CzqxS3olctEJV2CUblMRNJ8Bmty0paiNrV50rZM1rl1H7FJUCf4FIXIkr8U3Nzib8gBOcmd/q6yKcjb8Cafhpx5pVqYthhqK2kVr83Tcjq37iM2f8VMYkIJ7a2Shi1oAQuua4bENUkrXjlwCUJUMiIHbkHwSkblICQIPNDyUOu4NcKCv+IU3Ev4bESQs5iid+Qjkq6dF3UvDiPIalFKDrHFa/zBFg/DC/as2Q7ADo1PAAAAAElFTkSuQmCC) 30 15, col-resize);
 }
 
 /* Default tree-expander button (see TableConfig.renderIconButton to replace it) */
@@ -117,12 +145,17 @@
     border-radius: 1em;
 }
 .dtbl-expander:hover {
-    background-color: var(--dtbl-hover-unselected-bg, rgba(0, 0, 0, 0.06));
+    background-color: var(--dtbl-hover-unselected-bg, rgba(11, 58, 46, 0.08));
 }
 
-/* Default glyph icons (see TableConfig.icons to replace them) */
+/* Default text glyph icons (see TableConfig.icons to replace them) */
 .dtbl-glyph {
     font-size: 0.72em;
     line-height: 1;
+    user-select: none;
+}
+/* Default SVG chevron icons (sort direction, tree expander) */
+.dtbl-glyph-svg {
+    display: block;
     user-select: none;
 }
