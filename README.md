@@ -138,9 +138,14 @@ npm run testpack  # run the tests against the *packaged* library (see below)
 `npm run dev` serves only step 1, so the "API reference" links 404 until you run `npm run serve`.
 
 Publishing is automatic — [`.github/workflows/pages.yml`](.github/workflows/pages.yml) typechecks,
-tests, builds and deploys to GitHub Pages on every push to `main`. It needs no repository setup:
-its `configure-pages` step turns Pages on if it is off. To redeploy without a commit, run the
-workflow from the Actions tab.
+tests, builds and deploys to GitHub Pages on every push to `main`. To redeploy without a commit,
+run the workflow from the Actions tab.
+
+It does need the repository configured once, under **Settings → Pages → Build and deployment →
+Source: "GitHub Actions"**. Until that is set, every run fails at the deploy step with "Get Pages
+site failed". The workflow cannot do it for you: `actions/configure-pages` offers an
+`enablement: true` input for exactly this, but `GITHUB_TOKEN` is refused ("Resource not accessible
+by integration") because creating a Pages site needs admin rights the workflow token lacks.
 
 ### Testing the package, not the working tree
 

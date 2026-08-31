@@ -1,9 +1,16 @@
 # Builds the docs site (homepage + demo, rendered manual, TypeDoc API reference) and publishes it
 # to GitHub Pages. docs-built/ is gitignored, so this workflow is the only thing that produces the
-# published site.
+# published site -- which is the point: a committed copy of the build output went stale once
+# already and shipped a homepage that did not match the sources.
 #
-# No repository setup needed: the configure-pages step below turns Pages on if it is off, so the
-# first push to main is enough.
+# ONE-TIME REPO SETUP, or every run fails at the deploy step with "Get Pages site failed":
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+#
+# There is no way to do that from inside the workflow. actions/configure-pages has an
+# `enablement: true` input that is supposed to, but GITHUB_TOKEN cannot create a Pages site even
+# with `pages: write` granted below -- it fails with "Create Pages site failed. Error: Resource not
+# accessible by integration". Creating the site needs admin rights the workflow token does not
+# have. Enabling Pages by hand (once) is the whole of the manual setup.
 name: Deploy docs to GitHub Pages
 
 on:
@@ -26,15 +33,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      # enablement: true switches the repo's Pages source to "GitHub Actions" if Pages has never
-      # been turned on, so nobody has to visit Settings or call the REST API first.
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -42,14 +43,15 @@ jobs:
       # .npmrc sets legacy-peer-deps, which `npm ci` honours.
       - run: npm ci
 
-      # Not strictly needed to build the site, but a broken build or a failing test should not
-      # quietly publish anyway, and both are fast.
+      # Not needed to build the site, but a type error or a failing test should not quietly
+      # publish anyway, and both are fast.
       - run: npm run typecheck
       - run: npm test
 
+      # Also checks every relative link in the output; see scripts/postbuild-docs.mjs.
       - run: npm run build:docs
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs-built
 
@@ -61,4 +63,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
