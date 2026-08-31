@@ -18,25 +18,17 @@ const copyManual = (): Plugin => ({
 });
 
 // Builds the demo/docs site: docs/ (source) → docs-built/ (output; never edit it by hand).
-// The design-*.html pages are alternative visual designs of the same homepage.
+// docs/index.html is the only entry point, which is what Vite picks up from `root` by default.
 export default defineConfig({
     root: 'docs',
     base: './',
     plugins: [copyManual()],
     resolve: {
-        // Lets the demo (and the editable code snippets) import 'datatable-b' by name
-        alias: { 'datatable-b': path('src') },
+        // Lets the demo (and the editable code snippets) import 'rx-datatable' by name
+        alias: { 'rx-datatable': path('src') },
     },
     build: {
         outDir: '../docs-built',
         emptyOutDir: true,
-        rollupOptions: {
-            input: {
-                index: path('docs/index.html'),
-                'design-b': path('docs/design-b.html'),
-                'design-c': path('docs/design-c.html'),
-                'design-d': path('docs/design-d.html'),
-            },
-        },
     },
 });

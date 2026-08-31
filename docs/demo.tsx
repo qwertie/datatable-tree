@@ -2,13 +2,13 @@
 import { Component, ComponentType, ReactNode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import 'datatable-b/datatable.css'; // the package entry point does not import it for you
+import 'rx-datatable/datatable.css'; // the package entry point does not import it for you
 
 import {
     autoAmberColors, autoColors, autoGrayColors, compactMetrics, darkAmberColors, darkColors,
     darkGrayColors, defaultMetrics, lightAmberColors, lightColors, lightGrayColors, stripedRows,
     TableColors, TableConfig, TableMetrics, TableTheme
-} from 'datatable-b';
+} from 'rx-datatable';
 
 import { compileAndRun } from './compile';
 import FileTree from './snippets/file-tree';

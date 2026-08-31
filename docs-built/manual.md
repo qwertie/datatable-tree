@@ -1,10 +1,10 @@
 ---
-title: datatable-b manual
+title: rx-datatable manual
 ---
 
-# datatable-b manual
+# rx-datatable manual
 
-`datatable-b` is a stack of React list/tree/table widgets:
+`rx-datatable` is a stack of React list/tree/table widgets:
 
 | Component | Adds | Core variant (no wrapper element) |
 |---|---|---|
@@ -21,11 +21,11 @@ is coming soon; until then, the source ships inside the npm package's `src/` fol
 ## Installation
 
 ```bash
-npm install datatable-b
+npm install rx-datatable
 ```
 
 ```tsx
-import { DataTable } from 'datatable-b';
+import { DataTable } from 'rx-datatable';
 ```
 
 The import also loads `datatable.css` (a bundler like Vite or webpack is assumed). All rules
@@ -105,7 +105,7 @@ So that individual call sites don't repeat themselves, provide icons and a defau
 near your app root. Nested providers merge with (and override) outer ones.
 
 ```tsx
-import { TableConfig, darkTheme } from 'datatable-b';
+import { TableConfig, darkTheme } from 'rx-datatable';
 
 <TableConfig
     theme={darkTheme}
@@ -142,7 +142,7 @@ default), `darkTheme`, `autoTheme`, `lightGrayTheme`, `darkGrayTheme`, `autoGray
 component's outer element — never globally — so differently-themed tables coexist freely:
 
 ```tsx
-import { darkTheme, darkColors, compactMetrics, TableTheme } from 'datatable-b';
+import { darkTheme, darkColors, compactMetrics, TableTheme } from 'rx-datatable';
 
 const compactDark: TableTheme = { ...darkColors, ...compactMetrics };
 
@@ -171,8 +171,8 @@ the table.
 If your app uses MobX, install the MobX adapter once at startup:
 
 ```tsx
-import { setReactivityAdapter } from 'datatable-b';
-import { mobxReactivityAdapter } from 'datatable-b/mobx';  // needs mobx + mobx-react
+import { setReactivityAdapter } from 'rx-datatable';
+import { mobxReactivityAdapter } from 'rx-datatable/mobx';  // needs mobx + mobx-react
 
 setReactivityAdapter(mobxReactivityAdapter);
 ```

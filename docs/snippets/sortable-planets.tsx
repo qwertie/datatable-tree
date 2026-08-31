@@ -1,4 +1,4 @@
-import { DataTable, DataTableColumn } from 'datatable-b';
+import { DataTable, DataTableColumn } from 'rx-datatable';
 
 type Planet = { name: string, diameter: number, moons: number, discovered: string };
 

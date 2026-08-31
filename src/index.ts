@@ -1,6 +1,6 @@
 // Note: the stylesheet is deliberately NOT imported here. A CSS import in the published
 // entry point makes the package unloadable by anything without a CSS-aware bundler (Node,
-// SSR, a consumer's vitest). Import 'datatable-b/datatable.css' from your app instead.
+// SSR, a consumer's vitest). Import 'rx-datatable/datatable.css' from your app instead.
 export * from './config.js';
 export * from './DataTable.js';
 export * from './Draggable.js';

@@ -1,11 +1,11 @@
-# datatable-b
+# rx-datatable
 
 React `DataTable` / `TreeList` / `ListBox` widget stack: sortable, user-resizable, virtualizable
 tables and tree grids, with
 
 - **No hard UI-framework or state-library dependencies** — icons/buttons are injectable via one
   app-level `<TableConfig>` provider, and reactivity is pluggable: use plain React, or install
-  the MobX adapter (`datatable-b/mobx`) to make every component an `observer`.
+  the MobX adapter (`rx-datatable/mobx`) to make every component an `observer`.
 - **CSS-variable theming** — all structural styling ships in `datatable.css` under stable
   `.dtbl-*` class names; every color/spacing decision reads a `--dtbl-*` variable, so several
   distinctively-styled table "base styles" can coexist in one app. Color schemes
@@ -42,23 +42,23 @@ to run this package through Babel/SWC rather than excluding it:
 
 ```js
 // webpack: transpile us too, instead of exclude: /node_modules/
-exclude: /node_modules\/(?!datatable-b)/
+exclude: /node_modules\/(?!rx-datatable)/
 ```
 
 Preact works, because this library imports `react` and never `react-dom`. Alias `react` and
 `react/jsx-runtime` to `preact/compat` and `preact/compat/jsx-runtime` the way you already
-would, and no further shims are needed. The `datatable-b/mobx` entry point is the exception:
+would, and no further shims are needed. The `rx-datatable/mobx` entry point is the exception:
 it pulls in `mobx-react`, whose own requirements apply.
 
 ## Quick start
 
 ```bash
-npm install datatable-b
+npm install rx-datatable
 ```
 
 ```tsx
-import 'datatable-b/datatable.css';        // once, anywhere in your app
-import { DataTable } from 'datatable-b';
+import 'rx-datatable/datatable.css';        // once, anywhere in your app
+import { DataTable } from 'rx-datatable';
 
 <DataTable
     list={files}
@@ -71,8 +71,8 @@ import { DataTable } from 'datatable-b';
 Optional app-level configuration (icons, theme, MobX):
 
 ```tsx
-import { applyTheme, setReactivityAdapter, TableConfig, darkTheme } from 'datatable-b';
-import { mobxReactivityAdapter } from 'datatable-b/mobx'; // requires mobx & mobx-react
+import { applyTheme, setReactivityAdapter, TableConfig, darkTheme } from 'rx-datatable';
+import { mobxReactivityAdapter } from 'rx-datatable/mobx'; // requires mobx & mobx-react
 
 setReactivityAdapter(mobxReactivityAdapter); // once, before rendering (skip if not using MobX)
 applyTheme(darkTheme); // alternative to <TableConfig theme>; also themes portals and *Core
@@ -88,7 +88,7 @@ Every module is also published as its own subpath, so you can import one widget 
 everything:
 
 ```tsx
-import { TreeList } from 'datatable-b/TreeList';
+import { TreeList } from 'rx-datatable/TreeList';
 ```
 
 No entry point imports `datatable.css` for you. A CSS import inside library code makes the
@@ -113,7 +113,7 @@ npm run serve     # build:demo, then serve docs-built/ so you see the current so
 ## Using this repo inside a bigger repo (git-subrepo)
 
 This library is developed both standalone and embedded in a host application's monorepo
-(originally [Barreleye](https://barreleyesoftware.com), where it lives at `UI/datatable-b/`).
+(originally [Barreleye](https://barreleyesoftware.com), where it lives at `UI/rx-datatable/`).
 The embedding uses [git-subrepo](https://github.com/ingydotnet/git-subrepo), which stores a
 plain copy of this repo in a subdirectory of the host repo — teammates need no special tools
 or workflow; only the person syncing changes needs git-subrepo installed.

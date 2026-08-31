@@ -22,7 +22,7 @@ import { nully } from './util.js';
  *  `WatchableSet`/`WatchableArray`) when changing them from outside, as is normal in React.
  *
  *  If your app uses MobX, call `setReactivityAdapter(mobxReactivityAdapter)` (see the
- *  `datatable-b/mobx` entry point) once at startup, before rendering. Then all components
+ *  `rx-datatable/mobx` entry point) once at startup, before rendering. Then all components
  *  behave as `observer`s: rows re-render when observable row data mutates, and you can pass
  *  `observable.set`/`observable.array` for selection/expansion/sort state.
  *

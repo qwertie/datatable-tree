@@ -16,7 +16,7 @@
     "resolveJsonModule": true,
     "noEmit": true,
     "baseUrl": ".",
-    "paths": { "datatable-b": ["src/index.ts"] }
+    "paths": { "rx-datatable": ["src/index.ts"] }
   },
   "include": ["src", "docs"]
 }

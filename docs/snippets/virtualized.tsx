@@ -1,4 +1,4 @@
-import { DataTable } from 'datatable-b';
+import { DataTable } from 'rx-datatable';
 
 // 10,000 rows: the `virtualize` prop makes off-screen rows render as empty placeholders
 // of the given height until they scroll into view.
