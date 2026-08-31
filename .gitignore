@@ -1,3 +1,11 @@
 node_modules/
 dist/
 *.tsbuildinfo
+
+# Build output of `npm run build:docs`. Not committed: the GitHub Pages workflow rebuilds it on
+# every push to main, so the published site cannot drift from the sources the way a committed
+# copy silently did. Preview it locally with `npm run serve`.
+docs-built/
+
+# testpack's scratch folder, when it runs with the test folder inside the repo rather than beside it
+rx-datatable-testpack/

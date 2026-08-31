@@ -30,7 +30,7 @@ export interface TreeItemM<T> extends TreeItem<T> {
     version?: number;
 }
 
-type DefaultItemProps = Styles & {
+export type DefaultTreeItemProps = Styles & {
     highlightChildrenOfSelectedParents?: boolean;
     noPadding?: boolean|nully;
     ref?: React.Ref<HTMLDivElement>;
@@ -90,7 +90,7 @@ export type TreeListMainProps<T> =
 };
 
 /** The rest of `TreeListCoreProps`. */
-export interface TreeListAuxProps<T, K=T, ItemProps=DefaultItemProps> extends 
+export interface TreeListAuxProps<T, K=T, ItemProps=DefaultTreeItemProps> extends 
     Omit<ListCoreProps<T, K, ItemProps>, 'renderItem' | 'RenderItem' | 'onClickItem' | 'filter' | 'itemProps' | 'list'>, Styles 
 {
     /** The set of nodes that are currently expanded. If provided, this should be a
@@ -151,7 +151,7 @@ export interface TreeListAuxProps<T, K=T, ItemProps=DefaultItemProps> extends
 
 /** Main properties of a `<TreeList>` or `<TreeListCore>`. The only required prop is `list`
  *  (or `tree`), but it's recommended to also provide `getKey` to identify items to React. */
-export type TreeListCoreProps<T, K=T, ItemProps=DefaultItemProps> =
+export type TreeListCoreProps<T, K=T, ItemProps=DefaultTreeItemProps> =
     TreeListMainProps<T> & TreeListAuxProps<T, K, ItemProps>;
 
 /** Omit/modify certain prop(s) so that `<DataTable>` type checks when it uses `renderTreeIndent`
@@ -195,7 +195,7 @@ export interface TreeItemProps<T, K=T, ItemProps=Styles>
  *          renderItem={node => `The number ${node.item}`}
  *      />
  **/
-export const TreeListCore = reactive(function TreeListCore<T, K=T, ItemProps extends Styles=DefaultItemProps>(
+export const TreeListCore = reactive(function TreeListCore<T, K=T, ItemProps extends Styles=DefaultTreeItemProps>(
     p: TreeListCoreProps<T, K, ItemProps>
 ) {
     const expandedParents = useWatched(
@@ -333,7 +333,7 @@ export type TreeListProps<T, K=T, ItemProps=Styles> = TreeListCoreProps<T, K, It
  *  multiselect functionality from ListCore. This is the same as `TreeListCore` except
  *  that the list contents are wrapped in a scrollable div (and thus, only TreeList
  *  supports `style` and `className`.) */
-export function TreeList<T, K=T, ItemProps extends Styles=DefaultItemProps>(
+export function TreeList<T, K=T, ItemProps extends Styles=DefaultTreeItemProps>(
     p: TreeListProps<T, K, ItemProps>
 ) {
     const theme = useThemeProps(p.theme);
@@ -375,7 +375,7 @@ function defaultRenderItem(node: TreeItem<any>, props?: { isSelected: boolean|nu
     return defaultRenderItem_(node.item);
 }
 
-export function DefaultRenderItem<T, K, ItemProps extends DefaultItemProps>(
+export function DefaultRenderItem<T, K, ItemProps extends DefaultTreeItemProps>(
     p: TreeItemProps<T, K, ItemProps>
 ) {
     const styles = useListCoreStyles();
@@ -385,7 +385,7 @@ export function DefaultRenderItem<T, K, ItemProps extends DefaultItemProps>(
     if (!p.itemProps?.noPadding)
         className = cx(className, styles.padding);
     let styling = classAndStyle(p.itemProps, className, { display: 'flex', alignItems: 'center' });
-    const { ref: itemRef } = (p.itemProps ?? {}) as DefaultItemProps;
+    const { ref: itemRef } = (p.itemProps ?? {}) as DefaultTreeItemProps;
 
     let rendered = (p.renderItem ?? defaultRenderItem)(p.item, p);
 

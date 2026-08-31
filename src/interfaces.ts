@@ -41,9 +41,9 @@ export interface IMapSource<K=any, V=any> extends ISetSource<K>
   //[Symbol.iterator](): IterableIterator<[K,V]>;
 }
 
-/** Write-only set interface (the set cannot be queried, but items can be added to it.) 
- *  @description Note: BTree<K,V> does not officially implement this interface,
- *               but BTree<K> can be used as an instance of ISetSink<K>. */
+/** Write-only set interface (the set cannot be queried, but items can be added to it.)
+ *  Note: BTree<K,V> does not officially implement this interface, but BTree<K>
+ *  can be used as an instance of ISetSink<K>. */
 export interface ISetSink<K=any>
 {
   /** Adds the specified item to the set, if it was not in the set already. */
@@ -69,8 +69,8 @@ export interface IMapSink<K=any, V=any>
 }
 
 /** Set interface.
- *  @description Note: BTree<K,V> does not officially implement this interface,
- *               but BTree<K> can be used as an instance of ISet<K>. */
+ *  Note: BTree<K,V> does not officially implement this interface, but BTree<K>
+ *  can be used as an instance of ISet<K>. */
 export interface ISet<K=any> extends ISetSource<K>, ISetSink<K> { }
 
 /** An interface compatible with ES6 Map and BTree. This interface does not
@@ -106,7 +106,7 @@ export interface ISortedSetSource<K=any> extends ISetSource<K>
    */
   forRange(low: K, high: K, includeHigh: boolean, onFound?: (k:K,v:any,counter:number) => void, initialCounter?: number): number;
   /** Returns a new iterator for iterating the keys of each pair in ascending order. 
-   *  @param firstKey: Minimum key to include in the output. */
+   *  @param firstKey Minimum key to include in the output. */
   keys(firstKey?: K): IterableIterator<K>;
 }
 
@@ -127,7 +127,7 @@ export interface ISortedMapSource<K=any, V=any> extends IMapSource<K, V>, ISorte
    *        included in the output if and only if this parameter is true. Note: 
    *        if the `low` key is present, it is always included in the output.
    * @param maxLength Maximum length of the returned array (default: unlimited)
-   * @description Computational complexity: O(result.length + log size)
+   * @remarks Computational complexity: O(result.length + log size)
    */
   getRange(low: K, high: K, includeHigh?: boolean, maxLength?: number): [K,V][];
   /** Calls `callback` on the specified range of keys, in ascending order by key.
@@ -142,13 +142,13 @@ export interface ISortedMapSource<K=any, V=any> extends IMapSource<K, V>, ISorte
    */
   forRange(low: K, high: K, includeHigh: boolean, onFound?: (k:K,v:V,counter:number) => void, initialCounter?: number): number;
   /** Returns an iterator that provides items in order by key.
-   *  @param firstKey: Minimum key to include in the output. */
+   *  @param firstKey Minimum key to include in the output. */
   entries(firstKey?: K): IterableIterator<[K,V]>;
   /** Returns a new iterator for iterating the keys of each pair in ascending order. 
-   *  @param firstKey: Minimum key to include in the output. */
+   *  @param firstKey Minimum key to include in the output. */
   keys(firstKey?: K): IterableIterator<K>;
   /** Returns a new iterator for iterating the values of each pair in order by key. 
-   *  @param firstKey: Minimum key whose associated value is included in the output. */
+   *  @param firstKey Minimum key whose associated value is included in the output. */
   values(firstKey?: K): IterableIterator<V>;
   
   // This method should logically be in IMapSource but is not supported by ES6 Map
@@ -208,8 +208,8 @@ export interface ISortedMap<K=any, V=any> extends IMap<K,V>, ISortedMapSource<K,
  *  methods to add or remove keys. This is a subinterface of IMapF<K,V>,
  *  so the items in the set may be referred to as "keys". */
 export interface ISetF<K=any> extends ISetSource<K> {
-  /** Returns a copy of the set with the specified key included. 
-   *  @description You might wonder why this method accepts only one key 
+  /** Returns a copy of the set with the specified key included.
+   *  @remarks You might wonder why this method accepts only one key
    *  instead of `...keys: K[]`. The reason is that the derived interface
    *  IMapF expects the second parameter to be a value. Therefore
    *  withKeys() is provided to set multiple keys at once. */

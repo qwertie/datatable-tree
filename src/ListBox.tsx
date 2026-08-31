@@ -25,7 +25,7 @@ import type { TreeItemProps, TreeItem } from './TreeList.js';
  *  K: Type of the "sel key" for each item (see `selection` and `getSelKey`)
  *  ItemProps: type of additional props passed to each item, e.g. for styling
  */
-export interface ListCoreProps<T, K=T, ItemProps=DefaultItemProps> {
+export interface ListCoreProps<T, K=T, ItemProps=DefaultListItemProps> {
     /** List of items to display. */
     list: T[];
     /** This is the set of selected items. If not provided, items can still be
@@ -96,7 +96,7 @@ export interface ListCoreProps<T, K=T, ItemProps=DefaultItemProps> {
 export type ModifiedListItemProps<T, K, ItemProps> = Omit<ListItemProps<T, K, ItemProps>, 'renderItem'>;
 
 /** Props passed to the `ListCoreProps.RenderItem` component, if you provide one. */
-export interface ListItemProps<T, K=T, ItemProps=DefaultItemProps> {
+export interface ListItemProps<T, K=T, ItemProps=DefaultListItemProps> {
     /** An item to be rendered */
     item: T;
     /** Whether this item is selected. The special value `null` indicates that the selection
@@ -119,7 +119,7 @@ export interface ListItemProps<T, K=T, ItemProps=DefaultItemProps> {
     tempState: { selectedParents?: Pick<ISet<T>, 'add' | 'delete' | 'has'>; };
 }
 
-type DefaultItemProps = Styles & {
+export type DefaultListItemProps = Styles & {
     ref?: React.Ref<HTMLDivElement>;
     /** Requests that a default level of padding not be added by the default item renderer */
     noPadding?: boolean|nully;
@@ -129,7 +129,7 @@ type DefaultItemProps = Styles & {
     It creates a sequence of rendered list items in <>{...}</>, i.e. with no parent 
     element. However, each item is wrapped in a <div> in order to (1) attach a click
     handler and (2) highlight the item if it is selected. */
-export const ListCore = reactive(function ListCore<T, K=T, ItemProps extends Styles = DefaultItemProps>(
+export const ListCore = reactive(function ListCore<T, K=T, ItemProps extends Styles = DefaultListItemProps>(
     p: ListCoreProps<T, K, ItemProps>
 ) {
     const forceUpdate = useForceUpdate();
@@ -188,7 +188,7 @@ export const ListCore = reactive(function ListCore<T, K=T, ItemProps extends Sty
         let itemProps = typeof p.itemProps === 'function' ? p.itemProps(item, index) : p.itemProps;
         if (virtualRef) {
             const mergedRef = mergeRefs(
-                (itemProps as DefaultItemProps | undefined)?.ref,
+                (itemProps as DefaultListItemProps | undefined)?.ref,
                 virtualRef
             );
             itemProps = {
@@ -351,7 +351,7 @@ function mergeRefs<T>(...refs: Array<React.Ref<T> | undefined>) {
 
 export const ListCoreContext = createContext<ListCoreProps<any, any, any>>({ list: [] });
 
-export const DefaultListItem = reactive(function DefaultListItem<T, ItemProps extends DefaultItemProps>(
+export const DefaultListItem = reactive(function DefaultListItem<T, ItemProps extends DefaultListItemProps>(
     p: ListItemProps<T,unknown,ItemProps>
 ) {
     const styles = useListCoreStyles();
@@ -359,7 +359,7 @@ export const DefaultListItem = reactive(function DefaultListItem<T, ItemProps ex
     if (!p.itemProps?.noPadding)
         className = cx(className, styles.padding);
     const styling = classAndStyle(p.itemProps, className);
-    const { ref: itemRef, ...itemProps } = (p.itemProps ?? {}) as DefaultItemProps;
+    const { ref: itemRef, ...itemProps } = (p.itemProps ?? {}) as DefaultListItemProps;
 
     const rendered = (p.renderItem ?? defaultRenderItem)(p.item, p);
     let wrapped = (
@@ -396,7 +396,7 @@ export interface ListBoxProps<T, K=T, ItemProps=Styles>
 /** A list of items with keyboard and mouse interface for selecting items.
     TODO: add the keyboard interface! (note: we already have a keyboard
           interface in `DropDownSearchBox` after dropdown occurs) */
-export function ListBox<T, K=T, ItemProps extends Styles = DefaultItemProps>(p: ListBoxProps<T, K, ItemProps>) {
+export function ListBox<T, K=T, ItemProps extends Styles = DefaultListItemProps>(p: ListBoxProps<T, K, ItemProps>) {
     const styles = useListCoreStyles();
     const theme = useThemeProps(p.theme);
     return (

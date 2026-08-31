@@ -40,8 +40,8 @@
     "safePublish": "npm run testpack && npm publish",
     "typecheck": "tsc --noEmit",
     "dev": "vite",
-    "build:demo": "vite build",
-    "serve": "npm run build:demo && vite preview"
+    "build:docs": "vite build && typedoc && node scripts/postbuild-docs.mjs",
+    "serve": "npm run build:docs && vite preview"
   },
   "keywords": [
     "react",
@@ -74,18 +74,21 @@
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.4.0",
     "@testing-library/react": "^16.0.0",
+    "@types/markdown-it": "^14.2.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "jsdom": "^24.0.0",
+    "markdown-it": "^15.0.1",
     "mobx": "^6.13.0",
     "mobx-react": "^7.6.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sucrase": "^3.35.1",
     "testpack-cli": "^1.1.4",
+    "typedoc": "^0.28.20",
     "typescript": "^5.5.0",
-    "vite": "^5.4.21",
-    "vitest": "^2.1.0"
+    "vite": "^8.2.2",
+    "vitest": "^4.1.11"
   },
   "//testpack": [
     "`npm run testpack` packs the package, installs the tarball into ../rx-datatable-testpack,",
@@ -96,8 +99,10 @@
   ],
   "testpack": {
     "//test-files": [
-      "The test file patterns are passed as arguments to `testpack` script above; we'd need to",
-      "upgrade to latest version of testpack to define the list of test files here instead."
+      "The test file patterns are passed as arguments to the `testpack` script above. Defining them",
+      "here instead does not work in testpack 1.1.4, which is the latest release: it fills in its",
+      "own defaults for `test-files` on the command line before merging, and the command line wins.",
+      "So this needs a fix upstream, not a version bump. `testpack --show-json` prints the key."
     ],
     "keep": [
       "@testing-library/*",

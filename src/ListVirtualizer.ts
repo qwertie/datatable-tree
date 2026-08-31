@@ -27,7 +27,7 @@ export type ListVirtualSlot<T, K> =
     | { real: true; item: T; key: K; index: number; reactKey: string | number }
     | { real: false; height: number; key: string; keys: K[] };
 
-type ListVirtualizerOptions<T> = VirtualizationSettings<T> & { onVisibilityChange: () => void; };
+export type ListVirtualizerOptions<T> = VirtualizationSettings<T> & { onVisibilityChange: () => void; };
 
 export class ListVirtualizer<T, K> {
     itemHeight: VirtualizationSettings<T>['height'];

@@ -99,14 +99,3 @@ footer {
 }
 .code-editor:focus { outline: 2px solid var(--pg-accent); outline-offset: -1px; }
 .demo-error { color: var(--pg-error, #e5484d); font-size: 0.9rem; white-space: pre-wrap; }
-
-/* ---- Temporary design chooser (bottom-right corner) ---- */
-.design-picker {
-    position: fixed; right: 14px; bottom: 14px; z-index: 10;
-    display: flex; gap: 6px; align-items: center;
-    background: var(--pg-card); border: 1px solid var(--pg-border);
-    border-radius: 999px; padding: 6px 12px;
-    font-size: 0.85rem; color: var(--pg-muted); box-shadow: var(--pg-shadow, none);
-}
-.design-picker a { text-decoration: none; padding: 2px 9px; border-radius: 999px; }
-.design-picker a.current { background: var(--pg-accent); color: var(--pg-accent-contrast, #fff); }

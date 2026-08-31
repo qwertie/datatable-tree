@@ -7,13 +7,13 @@ tables and tree grids, with
   app-level `<TableConfig>` provider, and reactivity is pluggable: use plain React, or install
   the MobX adapter (`rx-datatable/mobx`) to make every component an `observer`.
 - **CSS-variable theming** — all structural styling ships in `datatable.css` under stable
-  `.dtbl-*` class names; every color/spacing decision reads a `--dtbl-*` variable, so several
-  distinctively-styled table "base styles" can coexist in one app. Color schemes
-  (`TableColors`) come in plain, gray and amber families, each with light, dark and `auto`
-  presets (auto follows the browser's light/dark preference via CSS `light-dark()`); metrics
-  (`TableMetrics`: `defaultMetrics`, `compactMetrics`, and row striping via `stripedRows` —
-  spacing, tree indent, stripes) are independent and combine with color schemes by object
-  spread. Complete themes such as `darkTheme` and `autoTheme` are included too.
+  `.dtbl-*` class names, and every color and spacing decision reads a `--dtbl-*` variable, so
+  several distinctively-styled tables can coexist in one app. A theme splits into two halves that
+  vary independently and combine with an object spread. `TableColors` covers the color scheme, in
+  plain, gray and amber families, each with light, dark and `auto` presets — `auto` follows the
+  browser's preference through CSS `light-dark()`, with no JavaScript. `TableMetrics` covers
+  everything else: `defaultMetrics`, `compactMetrics` and row striping via `stripedRows`. Complete
+  themes such as `darkTheme` and `autoTheme` are exported for when you don't want to mix your own.
 - **Trees as easily as tables** — provide `getChildren` or `getParents` and mark one column
   `isTreeCol`; parents expand/collapse, and different row types can configure cells per-type
   via `getRowConfig`.
@@ -23,9 +23,15 @@ tables and tree grids, with
 The library is a layered stack — `ListBox`/`ListCore` (selection) → `TreeList`/`TreeListCore`
 (nesting) → `DataTable`/`DataTableCore` (columns) — and every layer is exported and usable on
 its own. Start with the big doc comment in [`src/DataTable.tsx`](src/DataTable.tsx), which
-includes a complete multi-row-type "file browser" example. The manual and live-demo homepage
-sources are in [`docs/`](docs/) (see `docs/manual.md`); `docs-built/` is their build output —
-never edit it by hand.
+includes a complete multi-row-type "file browser" example.
+
+**Docs:** [homepage and live demo](https://qwertie.github.io/rx-datatable/) ·
+[manual](https://qwertie.github.io/rx-datatable/manual.html) ·
+[API reference](https://qwertie.github.io/rx-datatable/api/). Their sources live in
+[`docs/`](docs/) — the hand-written manual is [`docs/manual.md`](docs/manual.md), and TypeDoc
+generates the reference from the doc comments in `src/`. `npm run build:docs` assembles all
+three into `docs-built/`, which is gitignored because
+[a workflow](.github/workflows/pages.yml) rebuilds and publishes it on every push to `main`.
 
 ## Requirements
 
@@ -106,10 +112,35 @@ npm test          # vitest (jsdom)
 npm run typecheck
 npm run build     # emits dist/ (tsc + datatable.css)
 npm run dev       # dev server on docs/ with live reload (edits to src/ apply too)
-npm run build:demo # rebuilds the demo/docs site: docs/ (source) -> docs-built/ (output)
-npm run serve     # build:demo, then serve docs-built/ so you see the current sources
+npm run build:docs # docs/ + manual.md + TypeDoc -> docs-built/, then check every link
+npm run serve     # build:docs, then serve docs-built/ so you see the current sources
 npm run testpack  # run the tests against the *packaged* library (see below)
 ```
+
+### The docs site
+
+`npm run build:docs` assembles three things into `docs-built/`, in this order:
+
+1. **Vite** builds `docs/index.html` (the homepage and the editable live demo) and
+   `docs/manual.html`. The manual is a real Vite entry point whose `<main>` is empty in the
+   source; a plugin in `vite.config.ts` renders `docs/manual.md` into it at build time. It has to
+   be an entry point rather than a file the plugin writes itself, because Vite content-hashes the
+   stylesheets, so `site.css` does not exist under that name in the output.
+2. **TypeDoc** generates the API reference into `docs-built/api/` from the doc comments in `src/`.
+   It runs after Vite because `build.emptyOutDir` would otherwise delete it. `treatWarningsAsErrors`
+   is on, so a doc comment TypeDoc cannot parse — or a public type `index.ts` forgets to export —
+   fails the build. Nothing else here checks either of those.
+3. **`scripts/postbuild-docs.mjs`** rewrites the `__SITE__/` sentinel in TypeDoc's toolbar links to
+   the right number of `../` for each page's depth (TypeDoc emits `navigationLinks` verbatim, so one
+   literal prefix cannot serve both `api/index.html` and `api/functions/DataTable.html`), then
+   checks that every relative link in the site resolves to a file that exists.
+
+`npm run dev` serves only step 1, so the "API reference" links 404 until you run `npm run serve`.
+
+Publishing is automatic — [`.github/workflows/pages.yml`](.github/workflows/pages.yml) typechecks,
+tests, builds and deploys to GitHub Pages on every push to `main`. It needs no repository setup:
+its `configure-pages` step turns Pages on if it is off. To redeploy without a commit, run the
+workflow from the Actions tab.
 
 ### Testing the package, not the working tree
 

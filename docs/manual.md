@@ -1,7 +1,3 @@
----
-title: rx-datatable manual
----
-
 # rx-datatable manual
 
 `rx-datatable` is a stack of React list/tree/table widgets:
@@ -12,11 +8,12 @@ title: rx-datatable manual
 | `TreeList` | nesting, expand/collapse | `TreeListCore` |
 | `DataTable` | columns, headings, sorting, resizing | `DataTableCore` |
 
-This manual shows the most common usage patterns. **The full reference is the documentation
-comments in the source code** — start with the overview comment at the top of
-`src/DataTable.tsx`, and the doc comments on `DataTableProps`, `DataTableColumn`,
-`DataTableCellConfig`, `TreeListMainProps` and `ListCoreProps`. (A public source repository
-is coming soon; until then, the source ships inside the npm package's `src/` folder.)
+This manual shows the most common usage patterns. For every export, prop and type, see the
+**[API reference](./api/)**, which TypeDoc generates from the documentation comments in the
+source — `DataTableProps`, `DataTableColumn`, `DataTableCellConfig`, `TreeListMainProps` and
+`ListCoreProps` are the ones worth reading in full. The source itself lives at
+[github.com/qwertie/rx-datatable](https://github.com/qwertie/rx-datatable), and also ships
+inside the npm package under `src/`.
 
 ## Installation
 
@@ -25,12 +22,17 @@ npm install rx-datatable
 ```
 
 ```tsx
+import 'rx-datatable/datatable.css';   // once, anywhere in your app
 import { DataTable } from 'rx-datatable';
 ```
 
-The import also loads `datatable.css` (a bundler like Vite or webpack is assumed). All rules
-in it use stable class names prefixed `dtbl-` and read `--dtbl-*` CSS variables for colors
-and spacing.
+Import the stylesheet yourself; the package entry point deliberately does not import it for
+you, because a CSS import there would make the package unloadable by anything without a
+CSS-aware bundler — plain `node`, server-side rendering, or your own test runner. Skip it and
+the tables render unstyled.
+
+All rules in `datatable.css` use stable class names prefixed `dtbl-` and read `--dtbl-*` CSS
+variables for colors and spacing.
 
 ## A plain table (single row type)
 

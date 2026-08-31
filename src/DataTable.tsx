@@ -489,8 +489,6 @@ export type DataTableCoreProps<T, K=T, ColName=string, ItemProps=DefaultRowProps
     /** If provided, this is called on each row to find out how that row should be rendered. 
      *  @param item Row being rendered.
      *  @param rowType Section of the table that is being rendered
-     *  @param index Zero-based index of the row being rendered within the section (after sorting 
-     *    and filtering), or null when sorting.
      *  @returns The item to render (normally `item.item`) and the configuration of each column
      *    whose behavior you want to customize, or null/undefined to use the default 
      *    configuration specified by `columns`. *The return type is incorrect.*  The return type
