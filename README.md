@@ -108,7 +108,39 @@ npm run build     # emits dist/ (tsc + datatable.css)
 npm run dev       # dev server on docs/ with live reload (edits to src/ apply too)
 npm run build:demo # rebuilds the demo/docs site: docs/ (source) -> docs-built/ (output)
 npm run serve     # build:demo, then serve docs-built/ so you see the current sources
+npm run testpack  # run the tests against the *packaged* library (see below)
 ```
+
+### Testing the package, not the working tree
+
+`npm test` proves the source works. It cannot prove the *published* package works, because it
+resolves `../DataTable.js` straight to the TypeScript in `src/` and it resolves dependencies out of
+this repo's own `node_modules`, where devDependencies are present. Plenty of mistakes hide in that
+gap: a file missing from `files`, an `exports` entry pointing at a path that does not exist, a real
+dependency parked in devDependencies, or a `.d.ts` that disagrees with the `.js` beside it.
+
+`npm run testpack` closes the gap. [testpack](https://www.npmjs.com/package/testpack-cli) packs the
+package, installs the tarball into `../rx-datatable-testpack`, copies the tests there, rewrites their
+relative imports into package imports, and runs them. The tests then reach the library the way a
+consumer does — some through the root entry point, one through `rx-datatable/mobx`, one through the
+deep `rx-datatable/ListVirtualizer.js` subpath — so a broken `exports` map fails the run.
+
+Two extra checks run first, because the vitest suite alone would miss them:
+
+- `scripts/check-package-deps.mjs` reads every bare import in `dist/`, then insists package.json
+  declares it and that it resolves. tsc will not do this for us: `skipLibCheck` suppresses
+  unresolved imports inside a dependency's `.d.ts`, and `holders` is type-only, so it appears in
+  `.d.ts` files and nowhere else.
+- `scripts/check-node-loadable.mjs` imports the package in plain `node` and server-renders a table.
+  Everything else in the run goes through vite's resolver, which invents missing file extensions and
+  understands CSS imports; `node` does neither. This is what keeps server-side rendering working, and
+  what fails if `src/index.ts` ever imports `datatable.css` again.
+
+`npm run safePublish` runs `testpack` and then `npm publish`.
+
+Run it before publishing and after any change to `exports`, `files`, `dependencies`, or the build.
+Each run reinstalls from scratch and takes about a minute; add `--dirty --setup-command=` to reuse
+the previous install while iterating.
 
 ## Using this repo inside a bigger repo (git-subrepo)
 

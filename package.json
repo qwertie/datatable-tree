@@ -17,6 +17,10 @@
       "default": "./dist/mobx-adapter.js"
     },
     "./datatable.css": "./dist/datatable.css",
+    "./*.js": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
     "./*": {
       "types": "./dist/*.d.ts",
       "default": "./dist/*.js"
@@ -24,12 +28,16 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "!src/tests"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node -e \"require('fs').copyFileSync('src/datatable.css', 'dist/datatable.css')\"",
+    "prepack": "npm run build",
     "test": "vitest --reporter=dot --watch=false",
     "test:watch": "vitest",
+    "testpack": "testpack \"src/tests/**\" \"scripts/**\" tsconfig.json tsconfig.testpack.json vitest.config.ts",
+    "safePublish": "npm run testpack && npm publish",
     "typecheck": "tsc --noEmit",
     "dev": "vite",
     "build:demo": "vite build",
@@ -74,8 +82,52 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sucrase": "^3.35.1",
+    "testpack-cli": "^1.1.4",
     "typescript": "^5.5.0",
     "vite": "^5.4.21",
     "vitest": "^2.1.0"
+  },
+  "//testpack": [
+    "`npm run testpack` packs the package, installs the tarball into ../rx-datatable-testpack,",
+    "copies the unit tests there, rewrites their relative imports into package imports, and runs",
+    "the suite. That catches mistakes that `npm test` cannot detect: a module missing from `files`,",
+    "an `exports` entry that resolves to a path that does not exist, a runtime import that",
+    "`dependencies` never declares, or `.d.ts` files that do not typecheck the way the source does."
+  ],
+  "testpack": {
+    "//test-files": [
+      "The test file patterns are passed as arguments to `testpack` script above; we'd need to",
+      "upgrade to latest version of testpack to define the list of test files here instead."
+    ],
+    "keep": [
+      "@testing-library/*",
+      "@types/react",
+      "@types/react-dom",
+      "jsdom",
+      "mobx",
+      "mobx-react",
+      "react",
+      "react-dom",
+      "typescript",
+      "vitest"
+    ],
+    "packagejson": {
+      "scripts": {
+        "test": "node scripts/check-package-deps.mjs && node scripts/check-node-loadable.mjs && tsc -p tsconfig.testpack.json && vitest --reporter=dot --watch=false"
+      }
+    },
+    "//replace-import": [
+      "Applied in order; the first pattern that changes the string wins. Between them the tests",
+      "exercise all three ways a consumer can reach this package, so a broken `exports` entry fails",
+      "the run: the root entry point, the documented `rx-datatable/mobx` subpath, and a deep",
+      "`./*.js` subpath. `$P` expands to the package name."
+    ],
+    "replace-import": [
+      "|\\.\\./mobx-adapter\\.js|$P/mobx|",
+      "|\\.\\./ListVirtualizer\\.js|$P/ListVirtualizer.js|",
+      "|\\.\\.[/\\\\].*|$P|",
+      "|\\.\\.|$P|"
+    ],
+    "verbose": true
   }
 }
