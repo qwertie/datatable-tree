@@ -1,5 +1,8 @@
 # rx-datatable
 
+I built this component for a real commercial app in response to my frustrations with other options
+that were available in 2022. I let AI write the rest of this but haven't unslopped it yet...
+
 React `DataTable` / `TreeList` / `ListBox` widget stack: sortable, user-resizable, virtualizable
 tables and tree grids, with
 

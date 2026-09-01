@@ -188,8 +188,13 @@ after the MobX APIs they abstract.
 ## Virtualization
 
 For long lists, pass `virtualize={{ height }}` (a number, or a function of the item; see
-`VirtualizationSettings`). Off-screen rows render as placeholder gaps that materialize as
-they approach the viewport.
+`VirtualizationSettings`). Groups of off-screen rows render as placeholder gaps that 
+materialize as they approach the viewport.
+
+Once loaded, rows do not unload so that the browser's search function (Ctrl+F) can search 
+over any rows that have been viewed. Virtualization isn't designed for scalability; generally
+rendering is `O(N log N)` for N rows. Instead, this feature exists because browsers inherently
+render tables slowly, and we just needed it not to be quite so slow.
 
 ```tsx
 <DataTable list={hugeList} columns={columns} virtualize={{ height: 32 }}/>

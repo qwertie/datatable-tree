@@ -130,10 +130,7 @@ import { cx, newObjectWithPrototype, nully, Optionalize } from './util.js';
  *              // Configures "folder" (parent) rows
  *              let folder = new Map<string, DataTableCellConfig<string|FileInfo, string>>([
  *                  ['name', {
- *                      getValue: x => {
- *                          let iSlash = x.lastIndexOf('/');
- *                          return iSlash > -1 ? x.substring(iSlash + 1) : x;
- *                      },
+ *                      getValue: path => path.substring(path.lastIndexOf('/') + 1),
  *                      getColSpan: _ => 3,
  *                  }],
  *              ]);
@@ -761,15 +758,15 @@ export type DataTableProps<T, K=T, ColName=string, ItemProps=DefaultRowProps> =
  *              },
  *              {
  *                  name: 'Square', // Shown as the heading because `heading` is missing
- *                  getValue(node: TreeItem<{n:number}>) { return node.item.n * node.item.n; }
+ *                  getValue(item: {n: number}) { return item.n * item.n; }
  *              },
  *              {
  *                  name: 'Square root',
- *                  getValue(node: TreeItem<{n:number}>) { return Math.sqrt(node.item.n); }
+ *                  getValue(item: {n: number}) { return Math.sqrt(item.n); }
  *              },
  *              {
  *                  name: 'Odd?',
- *                  getValue(node: TreeItem<{n:number}>) { return (node.item.n & 1) !== 0; }
+ *                  getValue(item: {n: number}) { return (item.n & 1) !== 0; }
  *              },
  *          ]}
  *          getParents={item => {

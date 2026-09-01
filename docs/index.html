@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rx-datatable — React tables, tree grids and lists</title>
+<title>DataTable for React</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- design-font -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap"><!-- design-font -->
 <link rel="stylesheet" href="./site.css">
@@ -13,8 +13,7 @@
 <header class="hero">
     <div class="hero-text">
         <h1><code>rx-datatable</code></h1>
-        <p class="tagline">Sortable, resizable, virtualizable tables, tree grids and lists for React —
-            with pluggable reactivity (plain React or MobX) and CSS-variable theming.</p>
+        <p class="tagline">Lists, trees and treeable tables for React with pluggable reactivity and theming</p>
         <nav>
             <a class="primary" href="./manual.html">Read the manual</a>
             <a href="#live-demo">Try it live</a>
@@ -75,8 +74,9 @@
 
         <article class="feature no-gif">
             <h3>Virtualization</h3>
-            <p>Up to 10,000 rows: <i>virtualization delays rendering to improve perf, but it's
-                not designed for huge datasets</i> — <a href="#live-demo">scroll 10,000 rows below</a></p>
+            <p>Up to 10,000 rows<br/>
+                <i><small>virtualization delays rendering to improve perf, but it's
+                not designed for huge datasets</small></i></p>
         </article>
 
         <article class="feature">
@@ -122,29 +122,23 @@
             <p><a href="#live-demo">Try them below</a> — color schemes and metrics (spacing, tree
                 indent) are separate, so they mix and match with one line of code.</p>
         </article>
+
+        <article class="feature no-gif">
+            <h3>Reactivity</h3>
+            <p>Pluggable reactivity system supports MobX directly; some assembly required for other systems.</p>
+        </article>
     </section>
 
     <section id="live-demo">
-        <h2>Try it — every example is editable</h2>
-        <p class="hint">Pick a theme, then hit ✎ Edit on any example to change its code right
-            here in the page.</p>
+        <h2>Try it</h2>
         <div id="demo-root"><p class="hint">Loading demo…</p></div>
         <script type="module" src="./demo.tsx"></script>
     </section>
 
     <section id="tour">
         <h2>Sixty-second tour</h2>
-        <pre><code>import { DataTable } from 'rx-datatable';
-
-&lt;DataTable
-    list={files}
-    selMode="multi"
-    columns={[
-        { name: 'name', heading: 'Name', width: 300, isTreeCol: true },
-        { name: 'size', heading: 'Size', width: 100 },
-    ]}
-    getParents={f =&gt; getParentPathsOf(f.folderPath, '/', true)}
-/&gt;</code></pre>
+        <!-- The build replaces this, with escaping and syntax highlighting. -->
+        <!--INSERT:index.html.tour.tsx-->
         <p>See the <a href="./manual.html">manual</a> for the common usage patterns
             (plain tables, tree grids, multiple row types, theming, MobX integration), and the
             <a href="./api/">API reference</a> for every export, prop and type.</p>

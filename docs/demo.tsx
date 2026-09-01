@@ -11,12 +11,12 @@ import {
 } from 'rx-datatable';
 
 import { compileAndRun } from './compile';
-import FileTree from './snippets/file-tree';
-import fileTreeSource from './snippets/file-tree.tsx?raw';
-import Planets from './snippets/sortable-planets';
-import planetsSource from './snippets/sortable-planets.tsx?raw';
-import Virtualized from './snippets/virtualized';
-import virtualizedSource from './snippets/virtualized.tsx?raw';
+import FileTree from './examples/file-tree';
+import fileTreeSource from './examples/file-tree.tsx?raw';
+import Planets from './examples/sortable-planets';
+import planetsSource from './examples/sortable-planets.tsx?raw';
+import Virtualized from './examples/virtualized';
+import virtualizedSource from './examples/virtualized.tsx?raw';
 
 /////////////////////////////////////////////////////////////////////////////////////////
 // Theme switcher: three color families × three modes ("Auto" follows the browser's
