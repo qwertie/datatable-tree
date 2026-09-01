@@ -17,14 +17,20 @@ p code, h3 code {
 }
 
 /* ---- Hero ---- */
-.hero { text-align: center; padding: 64px 16px 30px; }
+/* Title/tagline/nav on the left, the "no slop" badge on the right. Same 64rem as `main` below,
+ * so the left edge of the title lines up with the section headings underneath it. */
+.hero {
+    max-width: 64rem; margin: 0 auto; padding: 56px 20px 30px;
+    display: flex; align-items: center; gap: 40px;
+}
+.hero-text { min-width: 0; } /* lets the text column shrink before the badge does */
 .hero h1 {
     font-family: var(--pg-font-heading, inherit);
     font-size: 2.8rem; margin: 0 0 10px; letter-spacing: -0.5px;
 }
 .hero h1 code { color: var(--pg-accent); background: none; font-size: inherit; padding: 0; }
-.tagline { font-size: 1.15rem; color: var(--pg-muted); max-width: 46rem; margin: 0 auto; }
-.hero nav { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.tagline { font-size: 1.15rem; color: var(--pg-muted); max-width: 46rem; margin: 0; }
+.hero nav { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
 .hero nav a {
     display: inline-block; padding: 9px 20px; text-decoration: none;
     border-radius: calc(var(--pg-radius) * 0.7);
@@ -34,6 +40,21 @@ p code, h3 code {
 .hero nav a.primary {
     background: var(--pg-accent); border-color: var(--pg-accent);
     color: var(--pg-accent-contrast, #fff);
+}
+
+/* ---- "No slop" badge ---- */
+.noslop { flex: 0 0 auto; width: 12rem; margin: 0; text-align: center; }
+/* noslop.svg draws "SLOP" in #E1E1E1 on a transparent background, so it needs a dark page behind
+ * it. That is design-a; a light design would have to invert the letters back. */
+.noslop img { display: block; width: 8.25rem; height: 8.25rem; margin: 0 auto 12px; }
+.noslop figcaption { color: var(--pg-muted); font-size: 0.85rem; line-height: 1.4; }
+.noslop figcaption small { display: block; margin-top: 7px; font-size: 0.78rem; opacity: 0.75; }
+
+/* One column on a phone, badge last, everything still left-aligned. */
+@media (max-width: 44rem) {
+    .hero { flex-direction: column; align-items: flex-start; gap: 28px; }
+    .noslop { width: auto; display: flex; align-items: center; gap: 14px; text-align: left; }
+    .noslop img { width: 5.5rem; height: 5.5rem; margin: 0; }
 }
 
 main { max-width: 64rem; margin: 0 auto; padding: 0 20px 72px; }

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="No slop">
+  <title>No slop</title>
+
+  <!-- Letters underneath -->
+  <g transform="translate(300 300) scale(0.88 1.34)">
+    <text x="0" y="46"
+          text-anchor="middle"
+          font-family="'Arial Black', 'Arial Bold', Arial, Helvetica, sans-serif"
+          font-weight="900"
+          font-size="128"
+          fill="#E1E1E1">SLOP</text>
+  </g>
+
+  <!-- Red prohibition symbol on top, letters bleeding through -->
+  <g fill="none" stroke="#EE1C25" stroke-width="58" opacity="0.82">
+    <circle cx="300" cy="300" r="229"/>
+    <line x1="138" y1="462" x2="462" y2="138"/>
+  </g>
+</svg>
