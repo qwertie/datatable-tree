@@ -9,22 +9,15 @@ React `DataTable` / `TreeList` / `ListBox` widget stack: sortable, user-resizabl
 tables and tree grids, with
 
 - User can **sort & resize columns** (your code can constrain this)
-- **Trees as easily as tables** — provide `getChildren` or `getParents` and mark one column
-  `isTreeCol`; parents expand/collapse, and different row types can configure cells per-type
-  via `getRowConfig`.
+- Supports **selections** (single-select, multi-select or no select)
+- **Mixing data types**: you can define more than one type of row in the same table via `getRowConfig`
+- **Trees are easy** — provide `getChildren` or `getParents` and mark one column
+  `isTreeCol`; parents expand/collapse
+- Supports **Pinning, col-spans and reactivity**
 - **Row virtualization** for large lists, selection/multiselect, sticky headers, column
   resizing, custom renderers at three levels (`getValue` → `renderCell` → `RenderCell`).
-- **No hard UI-framework or state-library dependencies** — icons/buttons are injectable via one
-  app-level `<TableConfig>` provider, and reactivity is pluggable: use plain React, or install
-  the MobX adapter (`datatable-tree/mobx`) to make every component an `observer`.
-- **CSS-variable theming** — all structural styling ships in `datatable.css` under stable
-  `.dtbl-*` class names, and every color and spacing decision reads a `--dtbl-*` variable, so
-  several distinctively-styled tables can coexist in one app. A theme splits into two halves that
-  vary independently and combine with an object spread. `TableColors` covers the color scheme, in
-  plain, gray and amber families, each with light, dark and `auto` presets — `auto` follows the
-  browser's preference through CSS `light-dark()`, with no JavaScript. `TableMetrics` covers
-  everything else: `defaultMetrics`, `compactMetrics` and row striping via `stripedRows`. Complete
-  themes such as `darkTheme` and `autoTheme` are exported for when you don't want to mix your own.
+- **No hard UI-framework or state-library dependencies**
+- **CSS-variable theming**
 
 The library is a layered stack — `ListBox`/`ListCore` (selection) → `TreeList`/`TreeListCore`
 (nesting) → `DataTable`/`DataTableCore` (columns) — and every layer is exported and usable on
