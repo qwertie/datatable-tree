@@ -130,10 +130,24 @@ Commit messages should mention
 2. *the goal* of the changes
 3. *the reasons why* the changes were made (you can leave this out if the reasons are obvious. The reason to fix a bug or add a feature is usually obvious but the reason refactoring was needed is usually not and deserves a motivating explanation.)
 
+Always make changes sound like changes, not descriptions of a status quo or noun phrases, and connect changes to reasons:
+
+- WRONG: UI/eslint.config.js: the `indent` rule is off. AI agents didn't obey it and...
+- RIGHT: UI/eslint.config.js: turn off the `indent` rule because AI agents didn't obey it and...
+- WRONG: MapArea.tsx reports missing WebGL clearly...
+- RIGHT: MapArea.tsx: report missing WebGL clearly...
+- RIGHT: MapArea.tsx: missing WebGL is now reported clearly...
+
+Stay brief and focused:
+
+- assume reader can look at the code to see finer details
+- don't mention features that existed before the commit (except to explain why something is changing or that the feature is changing).
+
 ### Structure
 
-1. Subject line: `#<work item> <area>: <summary>`, where the optional area is a domain of substantial size e.g. TreeList (representing TreeList.tsx)
+1. Subject line: `#<work item> <area>: <summary>`, where the optional area is a domain of substantial size e.g. TreeList (representing TreeList.tsx). Make the summary an action-phrase just like bullet points.
 2. Superstructure: main, then Also; divide the work into a *main* work product and *ancillary* changes that the main work does not depend on, if any. Describe the main product first. Build each half independently by the rules below.
+3. Don't exceed 79 characters per line; after committing check with `git log -1 --format=%B | awk 'length > 79'` and amend on mistake.
 
 #### For each section
 
@@ -144,7 +158,7 @@ When multiple bullets:
 1. Plan a first draft of top-level bullets in a way that feels natural to you. Each bullet should start by saying which file(s) or class(es) were changed unless all changes are to the same file that was already mentioned.
   - For bugs, say what the bug caused, the circumstances required to trigger it, and then the bug's cause: "Bug fix: in [context], no error appeared if acquiring a lock failed because `msgBox` was uninitialized in the temporary `ViewModel`".
 2. Improve the draft by merging or grouping similar/related bullets (e.g. those that share one rationale, that could only be done together, or that changed the same file).
-  - Completely leave out trivial changes that don't affect the UI if their rationale is not worth recording, e.g. cleaning up `using` statements, improving a comment's wording, renaming something for clarity, or correcting a minor inefficiency.
+  - Completely leave out trivial changes that don't affect UI/UX (unless their rationale is important and nonobvious), e.g. cleaning up `using` statements, improving a comment's wording, renaming something for clarity, or correcting a minor inefficiency.
   - Test: could a reviewer revert this bullet on its own? If not, merge it with others.
   - If there are multiple changes to the same file, consider grouping them under a `- FileName.ext:` bullet
   - Follow the usual communication directives

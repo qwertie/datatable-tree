@@ -3,9 +3,17 @@
 I built this component for a real commercial app in response to my frustrations with other options
 that were available in 2022. I let AI write the rest of this but haven't unslopped it yet...
 
+![Screenshot](docs/nestable.gif)
+
 React `DataTable` / `TreeList` / `ListBox` widget stack: sortable, user-resizable, virtualizable
 tables and tree grids, with
 
+- User can **sort & resize columns** (your code can constrain this)
+- **Trees as easily as tables** — provide `getChildren` or `getParents` and mark one column
+  `isTreeCol`; parents expand/collapse, and different row types can configure cells per-type
+  via `getRowConfig`.
+- **Row virtualization** for large lists, selection/multiselect, sticky headers, column
+  resizing, custom renderers at three levels (`getValue` → `renderCell` → `RenderCell`).
 - **No hard UI-framework or state-library dependencies** — icons/buttons are injectable via one
   app-level `<TableConfig>` provider, and reactivity is pluggable: use plain React, or install
   the MobX adapter (`rx-datatable/mobx`) to make every component an `observer`.
@@ -17,11 +25,6 @@ tables and tree grids, with
   browser's preference through CSS `light-dark()`, with no JavaScript. `TableMetrics` covers
   everything else: `defaultMetrics`, `compactMetrics` and row striping via `stripedRows`. Complete
   themes such as `darkTheme` and `autoTheme` are exported for when you don't want to mix your own.
-- **Trees as easily as tables** — provide `getChildren` or `getParents` and mark one column
-  `isTreeCol`; parents expand/collapse, and different row types can configure cells per-type
-  via `getRowConfig`.
-- **Row virtualization** for large lists, selection/multiselect, sticky headers, column
-  resizing, custom renderers at three levels (`getValue` → `renderCell` → `RenderCell`).
 
 The library is a layered stack — `ListBox`/`ListCore` (selection) → `TreeList`/`TreeListCore`
 (nesting) → `DataTable`/`DataTableCore` (columns) — and every layer is exported and usable on
