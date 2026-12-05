@@ -8,10 +8,10 @@ import { defineConfig } from 'vitest/config';
 //
 // Conditional because testpack copies this file into its own folder, where src/ holds nothing but
 // the copied tests and the library has to come from node_modules. An unconditional alias would
-// point every `rx-datatable` import at a directory with no entry point and fail the whole run.
+// point every `datatable-tree` import at a directory with no entry point and fail the whole run.
 const entryPoint = fileURLToPath(new URL('src/index.ts', import.meta.url));
 const alias = existsSync(entryPoint)
-    ? { 'rx-datatable': fileURLToPath(new URL('src', import.meta.url)) }
+    ? { 'datatable-tree': fileURLToPath(new URL('src', import.meta.url)) }
     : {};
 
 export default defineConfig({

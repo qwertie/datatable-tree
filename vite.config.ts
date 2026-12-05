@@ -75,8 +75,8 @@ export default defineConfig({
     base: './',
     plugins: [buildDocs()],
     resolve: {
-        // Lets the demo (and the editable examples) import 'rx-datatable' by name
-        alias: { 'rx-datatable': path('src') },
+        // Lets the demo (and the editable examples) import 'datatable-tree' by name
+        alias: { 'datatable-tree': path('src') },
     },
     build: {
         outDir: '../docs-built',

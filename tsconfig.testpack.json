@@ -1,5 +1,5 @@
 // Used only inside the testpack folder (see the "testpack" section of package.json), where the
-// tests import "rx-datatable" out of node_modules instead of "../*.js" out of src.
+// tests import "datatable-tree" out of node_modules instead of "../*.js" out of src.
 //
 // nodenext is the point of this file. It makes tsc resolve every import through the installed
 // package's "exports" map exactly as node does, so the run fails if a subpath is missing, points
@@ -12,13 +12,13 @@
     "moduleResolution": "nodenext",
     "noEmit": true,
     // skipLibCheck stays on (inherited), so this pass cannot see an import inside
-    // node_modules/rx-datatable/dist/*.d.ts that fails to resolve -- which means it cannot catch a
-    // dependency package.json forgot to declare. scripts/check-package-deps.mjs covers that case
+    // node_modules/datatable-tree/dist/*.d.ts that fails to resolve -- which means it cannot catch
+    // a dependency package.json forgot to declare. scripts/check-package-deps.mjs covers that case
     // instead. Turning skipLibCheck off here would work, but it also type-checks every dependency's
     // own .d.ts, and `holders` 5.0.0 emits three errors under these settings, so the run would fail
     // for a reason that has nothing to do with this package.
     //
-    // The base config points "rx-datatable" back at src/index.ts, which is exactly what must NOT
+    // The base config points "datatable-tree" back at src/index.ts, which is exactly what must NOT
     // happen here -- src/*.ts is excluded from the tarball, and resolving to it would test the
     // working tree again rather than the packed output.
     "paths": {}

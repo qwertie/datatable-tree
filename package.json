@@ -1,5 +1,5 @@
 {
-  "name": "rx-datatable",
+  "name": "datatable-tree",
   "version": "0.1.0",
   "description": "React DataTable/TreeList/ListBox widget stack: sortable, resizable, virtualizable tables and tree grids with pluggable reactivity (plain React or MobX) and CSS-variable theming",
   "license": "MIT",
@@ -92,7 +92,7 @@
     "vitest": "^4.1.11"
   },
   "//testpack": [
-    "`npm run testpack` packs the package, installs the tarball into ../rx-datatable-testpack,",
+    "`npm run testpack` packs the package, installs the tarball into ../datatable-tree-testpack,",
     "copies the unit tests there, rewrites their relative imports into package imports, and runs",
     "the suite. That catches mistakes that `npm test` cannot detect: a module missing from `files`,",
     "an `exports` entry that resolves to a path that does not exist, a runtime import that",
@@ -125,7 +125,7 @@
     "//replace-import": [
       "Applied in order; the first pattern that changes the string wins. Between them the tests",
       "exercise all three ways a consumer can reach this package, so a broken `exports` entry fails",
-      "the run: the root entry point, the documented `rx-datatable/mobx` subpath, and a deep",
+      "the run: the root entry point, the documented `datatable-tree/mobx` subpath, and a deep",
       "`./*.js` subpath. `$P` expands to the package name."
     ],
     "replace-import": [

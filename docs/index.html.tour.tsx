@@ -1,4 +1,4 @@
-import { DataTable } from 'rx-datatable';
+import { DataTable } from 'datatable-tree';
 
 export function Numbers() {
     return (

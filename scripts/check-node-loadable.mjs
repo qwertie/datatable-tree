@@ -10,12 +10,12 @@ import { strict as assert } from 'node:assert';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 
-const { DataTable, darkTheme, themeToCssVars } = await import('rx-datatable');
-const { mobxReactivityAdapter } = await import('rx-datatable/mobx');
-const { applyTheme } = await import('rx-datatable/theme.js');
+const { DataTable, darkTheme, themeToCssVars } = await import('datatable-tree');
+const { mobxReactivityAdapter } = await import('datatable-tree/mobx');
+const { applyTheme } = await import('datatable-tree/theme.js');
 
 assert.equal(typeof DataTable, 'function', 'DataTable should be exported as a component');
-assert.equal(typeof mobxReactivityAdapter, 'object', 'rx-datatable/mobx should export an adapter');
+assert.equal(typeof mobxReactivityAdapter, 'object', 'datatable-tree/mobx should export an adapter');
 assert.equal(typeof applyTheme, 'function', 'a deep .js subpath should reach the same module');
 assert.ok(themeToCssVars(darkTheme)['--dtbl-row-bg'], 'themes should produce --dtbl-* variables');
 

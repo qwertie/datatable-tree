@@ -1,4 +1,4 @@
-# rx-datatable
+# datatable-tree
 
 This repo or subrepo holds React widgets: `ListBox`/`ListCore`, `TreeList`/`TreeListCore`, `DataTable`/`DataTableCore`. `DataTable` uses `TreeListCore` internally, which uses `ListCore`.
 

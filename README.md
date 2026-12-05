@@ -1,4 +1,4 @@
-# rx-datatable
+# datatable-tree
 
 I built this component for a real commercial app in response to my frustrations with other options
 that were available in 2022. I let AI write the rest of this but haven't unslopped it yet...
@@ -16,7 +16,7 @@ tables and tree grids, with
   resizing, custom renderers at three levels (`getValue` → `renderCell` → `RenderCell`).
 - **No hard UI-framework or state-library dependencies** — icons/buttons are injectable via one
   app-level `<TableConfig>` provider, and reactivity is pluggable: use plain React, or install
-  the MobX adapter (`rx-datatable/mobx`) to make every component an `observer`.
+  the MobX adapter (`datatable-tree/mobx`) to make every component an `observer`.
 - **CSS-variable theming** — all structural styling ships in `datatable.css` under stable
   `.dtbl-*` class names, and every color and spacing decision reads a `--dtbl-*` variable, so
   several distinctively-styled tables can coexist in one app. A theme splits into two halves that
@@ -31,9 +31,9 @@ The library is a layered stack — `ListBox`/`ListCore` (selection) → `TreeLis
 its own. Start with the big doc comment in [`src/DataTable.tsx`](src/DataTable.tsx), which
 includes a complete multi-row-type "file browser" example.
 
-**Docs:** [homepage and live demo](https://qwertie.github.io/rx-datatable/) ·
-[manual](https://qwertie.github.io/rx-datatable/manual.html) ·
-[API reference](https://qwertie.github.io/rx-datatable/api/). Their sources live in
+**Docs:** [homepage and live demo](https://qwertie.github.io/datatable-tree/) ·
+[manual](https://qwertie.github.io/datatable-tree/manual.html) ·
+[API reference](https://qwertie.github.io/datatable-tree/api/). Their sources live in
 [`docs/`](docs/) — the hand-written manual is [`docs/manual.md`](docs/manual.md), and TypeDoc
 generates the reference from the doc comments in `src/`. `npm run build:docs` assembles all
 three into `docs-built/`, which is gitignored because
@@ -54,23 +54,23 @@ to run this package through Babel/SWC rather than excluding it:
 
 ```js
 // webpack: transpile us too, instead of exclude: /node_modules/
-exclude: /node_modules\/(?!rx-datatable)/
+exclude: /node_modules\/(?!datatable-tree)/
 ```
 
 Preact works, because this library imports `react` and never `react-dom`. Alias `react` and
 `react/jsx-runtime` to `preact/compat` and `preact/compat/jsx-runtime` the way you already
-would, and no further shims are needed. The `rx-datatable/mobx` entry point is the exception:
+would, and no further shims are needed. The `datatable-tree/mobx` entry point is the exception:
 it pulls in `mobx-react`, whose own requirements apply.
 
 ## Quick start
 
 ```bash
-npm install rx-datatable
+npm install datatable-tree
 ```
 
 ```tsx
-import 'rx-datatable/datatable.css';        // once, anywhere in your app
-import { DataTable } from 'rx-datatable';
+import 'datatable-tree/datatable.css';        // once, anywhere in your app
+import { DataTable } from 'datatable-tree';
 
 <DataTable
     list={files}
@@ -83,8 +83,8 @@ import { DataTable } from 'rx-datatable';
 Optional app-level configuration (icons, theme, MobX):
 
 ```tsx
-import { applyTheme, setReactivityAdapter, TableConfig, darkTheme } from 'rx-datatable';
-import { mobxReactivityAdapter } from 'rx-datatable/mobx'; // requires mobx & mobx-react
+import { applyTheme, setReactivityAdapter, TableConfig, darkTheme } from 'datatable-tree';
+import { mobxReactivityAdapter } from 'datatable-tree/mobx'; // requires mobx & mobx-react
 
 setReactivityAdapter(mobxReactivityAdapter); // once, before rendering (skip if not using MobX)
 applyTheme(darkTheme); // alternative to <TableConfig theme>; also themes portals and *Core
@@ -100,7 +100,7 @@ Every module is also published as its own subpath, so you can import one widget 
 everything:
 
 ```tsx
-import { TreeList } from 'rx-datatable/TreeList';
+import { TreeList } from 'datatable-tree/TreeList';
 ```
 
 No entry point imports `datatable.css` for you. A CSS import inside library code makes the
@@ -162,10 +162,11 @@ gap: a file missing from `files`, an `exports` entry pointing at a path that doe
 dependency parked in devDependencies, or a `.d.ts` that disagrees with the `.js` beside it.
 
 `npm run testpack` closes the gap. [testpack](https://www.npmjs.com/package/testpack-cli) packs the
-package, installs the tarball into `../rx-datatable-testpack`, copies the tests there, rewrites their
-relative imports into package imports, and runs them. The tests then reach the library the way a
-consumer does — some through the root entry point, one through `rx-datatable/mobx`, one through the
-deep `rx-datatable/ListVirtualizer.js` subpath — so a broken `exports` map fails the run.
+package, installs the tarball into `../datatable-tree-testpack`, copies the tests there, rewrites
+their relative imports into package imports, and runs them. The tests then reach the library the
+way a consumer does — some through the root entry point, one through `datatable-tree/mobx`, one
+through the deep `datatable-tree/ListVirtualizer.js` subpath — so a broken `exports` map fails the
+run.
 
 Two extra checks run first, because the vitest suite alone would miss them:
 
@@ -187,7 +188,7 @@ the previous install while iterating.
 ## Using this repo inside a bigger repo (git-subrepo)
 
 This library is developed both standalone and embedded in a host application's monorepo
-(originally [Barreleye](https://barreleyesoftware.com), where it lives at `UI/rx-datatable/`).
+(originally [Barreleye](https://barreleyesoftware.com)).
 The embedding uses [git-subrepo](https://github.com/ingydotnet/git-subrepo), which stores a
 plain copy of this repo in a subdirectory of the host repo — teammates need no special tools
 or workflow; only the person syncing changes needs git-subrepo installed.

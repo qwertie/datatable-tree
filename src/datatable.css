@@ -1,4 +1,4 @@
-/* rx-datatable structural stylesheet.
+/* datatable-tree structural stylesheet.
  *
  * All class names are stable and prefixed with `dtbl-`. Colors and spacing read CSS custom
  * properties (--dtbl-*) whose fallback values equal the built-in default theme

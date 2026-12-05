@@ -1,4 +1,4 @@
-import { DataTable, DataTableCellConfig, DataTableColumn, getParentPathsOf } from 'rx-datatable';
+import { DataTable, DataTableCellConfig, DataTableColumn, getParentPathsOf } from 'datatable-tree';
 
 // A tree grid with two row types: files are FileInfo objects, while the folders that
 // contain them are plain strings (derived on-the-fly by getParentPathsOf).

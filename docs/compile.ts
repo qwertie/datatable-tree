@@ -1,13 +1,13 @@
 import * as React from 'react';
 import * as jsxRuntime from 'react/jsx-runtime';
 
-import * as rxDatatable from 'rx-datatable';
+import * as datatableTree from 'datatable-tree';
 
 // Modules that edited example code is allowed to import
 const modules: Record<string, unknown> = {
     'react': React,
     'react/jsx-runtime': jsxRuntime,
-    'rx-datatable': rxDatatable,
+    'datatable-tree': datatableTree,
 };
 
 /** Compiles TypeScript/JSX example code in the browser (with sucrase, loaded on demand)

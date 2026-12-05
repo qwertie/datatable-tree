@@ -1,6 +1,6 @@
-# rx-datatable manual
+# datatable-tree manual
 
-`rx-datatable` is a stack of React list/tree/table widgets:
+`datatable-tree` is a stack of React list/tree/table widgets:
 
 | Component | Adds | Core variant (no wrapper element) |
 |---|---|---|
@@ -12,18 +12,18 @@ This manual shows the most common usage patterns. For every export, prop and typ
 **[API reference](./api/)**, which TypeDoc generates from the documentation comments in the
 source — `DataTableProps`, `DataTableColumn`, `DataTableCellConfig`, `TreeListMainProps` and
 `ListCoreProps` are the ones worth reading in full. The source itself lives at
-[github.com/qwertie/rx-datatable](https://github.com/qwertie/rx-datatable), and also ships
+[github.com/qwertie/datatable-tree](https://github.com/qwertie/datatable-tree), and also ships
 inside the npm package under `src/`.
 
 ## Installation
 
 ```bash
-npm install rx-datatable
+npm install datatable-tree
 ```
 
 ```tsx
-import 'rx-datatable/datatable.css';   // once, anywhere in your app
-import { DataTable } from 'rx-datatable';
+import 'datatable-tree/datatable.css';   // once, anywhere in your app
+import { DataTable } from 'datatable-tree';
 ```
 
 Import the stylesheet yourself; the package entry point deliberately does not import it for
@@ -107,7 +107,7 @@ So that individual call sites don't repeat themselves, provide icons and a defau
 near your app root. Nested providers merge with (and override) outer ones.
 
 ```tsx
-import { TableConfig, darkTheme } from 'rx-datatable';
+import { TableConfig, darkTheme } from 'datatable-tree';
 
 <TableConfig
     theme={darkTheme}
@@ -144,7 +144,7 @@ default), `darkTheme`, `autoTheme`, `lightGrayTheme`, `darkGrayTheme`, `autoGray
 component's outer element — never globally — so differently-themed tables coexist freely:
 
 ```tsx
-import { darkTheme, darkColors, compactMetrics, TableTheme } from 'rx-datatable';
+import { darkTheme, darkColors, compactMetrics, TableTheme } from 'datatable-tree';
 
 const compactDark: TableTheme = { ...darkColors, ...compactMetrics };
 
@@ -173,8 +173,8 @@ the table.
 If your app uses MobX, install the MobX adapter once at startup:
 
 ```tsx
-import { setReactivityAdapter } from 'rx-datatable';
-import { mobxReactivityAdapter } from 'rx-datatable/mobx';  // needs mobx + mobx-react
+import { setReactivityAdapter } from 'datatable-tree';
+import { mobxReactivityAdapter } from 'datatable-tree/mobx';  // needs mobx + mobx-react
 
 setReactivityAdapter(mobxReactivityAdapter);
 ```

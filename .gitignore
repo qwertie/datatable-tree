@@ -8,4 +8,4 @@ dist/
 docs-built/
 
 # testpack's scratch folder, when it runs with the test folder inside the repo rather than beside it
-rx-datatable-testpack/
+datatable-tree-testpack/

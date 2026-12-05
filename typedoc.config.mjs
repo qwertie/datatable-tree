@@ -14,7 +14,7 @@ export default {
     // has to run Vite first: build.emptyOutDir wipes docs-built/, which would take api/ with it.
     out: 'docs-built/api',
 
-    name: 'rx-datatable API',
+    name: 'datatable-tree API',
 
     // 'none' makes the module index the landing page. Using README.md instead duplicates the
     // homepage's pitch and drags README's relative links (src/DataTable.tsx, LICENSE) into the
@@ -29,7 +29,7 @@ export default {
     navigationLinks: {
         'Home': '__SITE__/index.html',
         'Manual': '__SITE__/manual.html',
-        'GitHub': 'https://github.com/qwertie/rx-datatable',
+        'GitHub': 'https://github.com/qwertie/datatable-tree',
     },
 
     sort: ['kind', 'alphabetical'],
