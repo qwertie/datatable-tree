@@ -4,6 +4,12 @@
   "description": "React DataTable/TreeList/ListBox widget stack: sortable, resizable, virtualizable tables and tree grids with pluggable reactivity (plain React or MobX) and CSS-variable theming",
   "license": "MIT",
   "author": "David Piepgrass",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qwertie/datatable-tree.git"
+  },
+  "homepage": "https://qwertie.github.io/datatable-tree/",
+  "bugs": "https://github.com/qwertie/datatable-tree/issues",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

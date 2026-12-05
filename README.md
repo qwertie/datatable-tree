@@ -1,12 +1,11 @@
 # datatable-tree
 
-I built this component for a real commercial app in response to my frustrations with other options
-that were available in 2022. I let AI write the rest of this but haven't unslopped it yet...
+I built [this npm package](https://www.npmjs.com/package/datatable-tree) for a real commercial 
+app in response to my frustrations with other options that were available in 2022.
 
 ![Screenshot](docs/nestable.gif)
 
-React `DataTable` / `TreeList` / `ListBox` widget stack: sortable, user-resizable, virtualizable
-tables and tree grids, with
+Features:
 
 - User can **sort & resize columns** (your code can constrain this)
 - Supports **selections** (single-select, multi-select or no select)
@@ -18,6 +17,18 @@ tables and tree grids, with
   resizing, custom renderers at three levels (`getValue` → `renderCell` → `RenderCell`).
 - **No hard UI-framework or state-library dependencies**
 - **CSS-variable theming**
+
+The library provides:
+
+| Component | Functionality | Core variant (no wrapper element) |
+|---|---|---|
+| `ListBox` | selection, multiselect, virtualization | `ListCore` |
+| `TreeList` | nesting, expand/collapse | `TreeListCore` |
+| `DataTable` | columns, headings, sorting, resizing | `DataTableCore` |
+
+`DataTable` is built upon `DataTableCore` which is built on `TreeListCore` which is built upon `ListBoxCore`.
+
+I let AI write the rest of this, sorry.
 
 The library is a layered stack — `ListBox`/`ListCore` (selection) → `TreeList`/`TreeListCore`
 (nesting) → `DataTable`/`DataTableCore` (columns) — and every layer is exported and usable on

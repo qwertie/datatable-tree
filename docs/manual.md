@@ -1,14 +1,12 @@
 # datatable-tree manual
 
-`datatable-tree` is a stack of React list/tree/table widgets:
+`DataTable` is built upon `DataTableCore` which is built on `TreeListCore` which is built upon `ListBoxCore`:
 
 | Component | Provided functionality | Core variant (no wrapper element) |
 |---|---|---|
 | `ListBox` | selection, multiselect, virtualization | `ListCore` |
 | `TreeList` | nesting, expand/collapse | `TreeListCore` |
 | `DataTable` | columns, headings, sorting, resizing | `DataTableCore` |
-
-`DataTable` is built upon `DataTableCore` which is built on `TreeListCore` which is built upon `ListBoxCore`.
 
 This manual shows the most common usage patterns. For every export, prop and type, see the
 **[API reference](./api/)**, which TypeDoc generates from the documentation comments in the
