@@ -1,0 +1,22 @@
+# datatable-tree
+
+> Layered React widget stack (`ListBox`/`ListCore` → `TreeList`/`TreeListCore` → `DataTable`/`DataTableCore`) for sortable, resizable, virtualizable tables and tree grids with pluggable reactivity (plain React or MobX) and CSS-variable theming.
+
+Install with `npm install datatable-tree` and import `datatable-tree/datatable.css` once in your app (no JS entry point imports CSS automatically).
+All repo-relative paths below resolve under `https://raw.githubusercontent.com/qwertie/datatable-tree/main/` (and `src/*` files ship locally in `node_modules/datatable-tree/`, with compact `.d.ts` files containing full doc comments under `dist/`).
+
+## Guides and reference
+
+- `docs/manual.md` — quick-start guide: plain tables, tree grids, `getRowConfig` multi-row types, `TableConfig`, theming, reactivity adapters, virtualization.
+- `README.md` — overview, requirements (React 16.14+, ES2017 ESM, Preact), quick links.
+- [Homepage and live demo](https://qwertie.github.io/datatable-tree/) · [API reference](https://qwertie.github.io/datatable-tree/api/)
+
+## Source documentation (read top doc comments or `dist/*.d.ts`)
+
+- `src/DataTable.tsx` — `DataTable`/`DataTableCore` props, `DataTableColumn`, sorting (`compareByLocale`, `columnsToSortBy`), resizing, `getRowConfig`, col-spans, `getValue`/`renderCell`/`RenderCell` (including reactivity notes).
+- `src/TreeList.tsx` — `TreeList`/`TreeListCore`, `getParents`/`getChildren`/`getParentPathsOf`, `expandedParents`, `indentPerLevel`, tree-level `sortComparer`.
+- `src/ListBox.tsx` — `ListBox`/`ListCore` base props inherited by trees & tables: `selMode`, `selection`, `getKey`, `getSelKey`, `filter`, `itemProps`, `readOnly`, `placeholder`.
+- `src/ListVirtualizer.ts` — `VirtualizationSettings` (`virtualize={{ height, margin }}`) for large lists.
+- `src/theme.ts` & `src/datatable.css` — `TableTheme` presets (`darkTheme`, `darkGrayTheme`, `auto*`, `compactMetrics`, `stripedRows`), `applyTheme`, `themeProps`, `--dtbl-*` CSS variables.
+- `src/config.tsx` — `<TableConfig>` app-wide theme, custom sort/expand `icons`, `renderIconButton`.
+- `src/reactivity.ts` & `src/mobx-adapter.ts` — `ReactivityAdapter`, `setReactivityAdapter`, `WatchableSet`/`WatchableArray`, and MobX / `mobx-react-lite` integration.

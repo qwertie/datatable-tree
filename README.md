@@ -32,16 +32,22 @@ I let AI write the rest of this, sorry.
 
 The library is a layered stack — `ListBox`/`ListCore` (selection) → `TreeList`/`TreeListCore`
 (nesting) → `DataTable`/`DataTableCore` (columns) — and every layer is exported and usable on
-its own. Start with the big doc comment in [`src/DataTable.tsx`](src/DataTable.tsx), which
+its own. Start with the big doc comment in
+[`src/DataTable.tsx`](https://github.com/qwertie/datatable-tree/blob/main/src/DataTable.tsx), which
 includes a complete multi-row-type "file browser" example.
 
-**Docs:** [homepage and live demo](https://qwertie.github.io/datatable-tree/) ·
-[manual](https://qwertie.github.io/datatable-tree/manual.html) ·
-[API reference](https://qwertie.github.io/datatable-tree/api/). Their sources live in
-[`docs/`](docs/) — the hand-written manual is [`docs/manual.md`](docs/manual.md), and TypeDoc
-generates the reference from the doc comments in `src/`. `npm run build:docs` assembles all
-three into `docs-built/`, which is gitignored because
-[a workflow](.github/workflows/pages.yml) rebuilds and publishes it on every push to `main`.
+## Quick links
+
+- [Live demo](https://qwertie.github.io/datatable-tree/) · [Manual](https://qwertie.github.io/datatable-tree/manual.html) ([`docs/manual.md`](https://github.com/qwertie/datatable-tree/blob/main/docs/manual.md)) · [API reference](https://qwertie.github.io/datatable-tree/api/) — interactive examples, quick-start guide, and generated TypeDoc.
+- [`src/DataTable.tsx`](https://github.com/qwertie/datatable-tree/blob/main/src/DataTable.tsx) — `DataTable` / `DataTableCore` props, `DataTableColumn`, sorting (`compareByLocale`, `columnsToSortBy`), resizing, multi-row-type `getRowConfig`, col-spans, and `getValue` / `renderCell` / `RenderCell`.
+- [`src/TreeList.tsx`](https://github.com/qwertie/datatable-tree/blob/main/src/TreeList.tsx) — `TreeList` / `TreeListCore`, `getParents` / `getChildren` / `getParentPathsOf`, `expandedParents`, `indentPerLevel`, and tree-level `sortComparer`.
+- [`src/ListBox.tsx`](https://github.com/qwertie/datatable-tree/blob/main/src/ListBox.tsx) — `ListBox` / `ListCore` base props inherited by trees & tables: `selMode`, `selection`, `getKey`, `getSelKey`, `filter`, `itemProps`, `readOnly`, `placeholder`.
+- [`src/ListVirtualizer.ts`](https://github.com/qwertie/datatable-tree/blob/main/src/ListVirtualizer.ts) — `VirtualizationSettings` (`virtualize={{ height, margin }}`) for large lists.
+- [`src/theme.ts`](https://github.com/qwertie/datatable-tree/blob/main/src/theme.ts) & [`src/datatable.css`](https://github.com/qwertie/datatable-tree/blob/main/src/datatable.css) — `TableTheme` presets (`darkTheme`, `darkGrayTheme`, `auto*`, `compactMetrics`, `stripedRows`), `applyTheme`, `themeProps`, and `--dtbl-*` CSS variables.
+- [`src/config.tsx`](https://github.com/qwertie/datatable-tree/blob/main/src/config.tsx) — `<TableConfig>` app-wide theme, custom sort/expand `icons`, and `renderIconButton`.
+- [`src/reactivity.ts`](https://github.com/qwertie/datatable-tree/blob/main/src/reactivity.ts) & [`src/mobx-adapter.ts`](https://github.com/qwertie/datatable-tree/blob/main/src/mobx-adapter.ts) — `ReactivityAdapter`, `setReactivityAdapter`, `WatchableSet`/`WatchableArray`, and MobX integration.
+
+*Tip: every `src/*` file above ships in the npm package, and compact `.d.ts` files with full doc comments (without implementation code) live in `dist/`.*
 
 ## Requirements
 

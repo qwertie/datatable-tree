@@ -46,10 +46,20 @@ import { cx, newObjectWithPrototype, nully, Optionalize } from './util.js';
  *  Most important types
  *  --------------------
  *  
- *  - `DataTableProps`: props of `DataTable`. Inherits `DataTableCoreProps`, `TreeListMainProps`
+ *  - `DataTableProps`: props of `DataTable`. Inherits `DataTableCoreProps`, `TreeListMainProps`,
  *    `TreeListAuxProps` and most of `ListCoreProps`.
  *  - `DataTableColumn<T,...>`: settings for a single column. Inherits from
  *    `DataTableCellConfig<T,T,...>`.
+ *  
+ *  Commonly used inherited props (see `TreeList.tsx` / `ListBox.tsx` for full docs):
+ *  - Selection (`ListCoreProps`): `selMode` (`'single'|'multi'|'invertCtrl'|'noSelect'`),
+ *    `selection`, `onClickItem`, `lastClicked`
+ *  - Identity (`ListCoreProps`): `getKey` (React key), `getSelKey` (stable key for selection &
+ *    expanded state)
+ *  - Tree (`TreeListMainProps`/`TreeListAuxProps`): `getParents` or `getChildren`,
+ *    `expandedParents`, `indentPerLevel`
+ *  - Filtering, sorting & display: `filter`, `sortComparer`/`sort` (default order), `itemProps`
+ *    (per-row `<tr>` props), `virtualize`, `readOnly`, `placeholder`
  *  
  *  Support for multiple row types
  *  ------------------------------
@@ -236,6 +246,11 @@ export interface DataTableCellConfig<
      *  `RenderCell` should get the "main" cell content by calling the function
      *  `column.renderCell ?? defaultRenderCell`, while `renderCell` should include 
      *  `props.value` in its output.
+     * 
+     *  Note: by default, your reactivity system such as MobX will register data read 
+     *  from `getValue` and `getSortableValue`, but not from `renderCell`, because 
+     *  `DefaultDataTableRow` calls `getValue` and is wrapped with the reactivity adapter's 
+     *  `observer` while `DefaultDataTableCell` calls `renderCell` and is not.
      ***/
     renderCell?(node: TreeItem<T, TRow>, props: DataTableCellProps<T, TRow, ColName, ItemProps>): React.ReactNode;
 
