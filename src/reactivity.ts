@@ -61,14 +61,16 @@ export interface Watchable {
 
 /** A `Set` that implements `Watchable`, notifying subscribers after add/delete/clear. */
 export class WatchableSet<K> extends Set<K> implements Watchable {
-    private listeners = new Set<() => void>();
+    // Not initialized inline because if the superclass Set constructor is called with an
+    // array, it calls `add` which calls `notify` before this derived-class field is initted.
+    private listeners?: Set<() => void>;
 
     subscribe(onChange: () => void): () => void {
-        this.listeners.add(onChange);
-        return () => this.listeners.delete(onChange);
+        (this.listeners ??= new Set()).add(onChange);
+        return () => this.listeners!.delete(onChange);
     }
     protected notify() {
-        this.listeners.forEach(f => f());
+        this.listeners?.forEach(f => f());
     }
     override add(key: K) {
         if (!super.has(key)) {

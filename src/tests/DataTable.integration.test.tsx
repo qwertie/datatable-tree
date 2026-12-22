@@ -137,6 +137,15 @@ describe('WatchableSet / WatchableArray', () => {
         expect(notified).toBe(2);
     });
 
+    test('Bug_2026_12_WatchableSetWithInitialItemsThrew', () => {
+        const set = new WatchableSet(['a', 'b']);
+        expect([...set]).toEqual(['a', 'b']);
+        let count = 0;
+        set.subscribe(() => count++);
+        set.add('c');
+        expect(count).toBe(1);
+    });
+
     test('WatchableArray notifies on mutators and clear()', () => {
         const array = new WatchableArray<number>();
         let notified = 0;
